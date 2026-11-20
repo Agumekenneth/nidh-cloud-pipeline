@@ -39,3 +39,12 @@
 | SRC-10 | Amazon Web Services, “Amazon EC2 instance lifecycle,” *Amazon EC2 User Guide*. https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html | Compute stop/start billing and lifecycle distinctions | Attached EBS volumes may continue to incur charges after compute stops |
 
 **AWS cost figures:** Deliberately not committed here. Before provisioning and before M2 submission, retrieve dated, region-specific unit pricing including EC2/EBS/IPv4/transfer/monitoring. AWS promotional credit is not a deduction from the exam's **gross** USD 8,000/month architecture estimate.
+
+## Local Docker hosting references added for ADR-003 (2026-11-20)
+
+| ID | Source and URL | Supports | Verification / limitation |
+|---|---|---|---|
+| SRC-11 | Docker, “Change your Docker Desktop settings.” https://docs.docker.com/desktop/settings-and-maintenance/settings/ | Docker Desktop CPU/memory allocation and settings | Must inspect actual Intel Mac/Docker version and OS compatibility; not proof of performance |
+| SRC-12 | Docker, “docker compose down.” https://docs.docker.com/reference/cli/docker/compose/down/ | Compose stopping/removing containers, networks and named volumes using `--volumes` | **Destructive; execute only after panel/evidence retention**; bind mounts and copies need separate cleanup |
+
+**Deployment note:** The current examination prototype targets a local MacBook (ADR-003). AWS sources remain available for the *production* multi-AZ design and for the superseded ADR-001 historical comparison. Only cite sources that directly support the claim in the actual submission.
