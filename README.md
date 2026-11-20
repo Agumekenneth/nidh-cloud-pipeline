@@ -7,6 +7,8 @@ DSC3219 — Cloud and Distributed Systems | Uganda Christian University | Advent
 ## Project documentation
 
 - [Project roadmap and deadline gates](docs/PROJECT_ROADMAP.md)
+- [ADR-001: approved-in-principle AWS EC2 + Docker Compose hosting](docs/decisions/ADR-001-prototype-hosting.md)
+- [AWS examination deployment and testing readiness plan](docs/milestone-3/AWS_EXECUTION_PLAN.md)
 - [Milestone 1 requirements and mark traceability](docs/milestone-1/REQUIREMENTS_MATRIX.md)
 - [Provisional architecture and Mermaid diagrams](docs/milestone-1/ARCHITECTURE_DRAFT.md)
 - [Five pilot failures and test plan](docs/milestone-1/FAILURE_AND_TEST_MAP.md)
@@ -30,4 +32,4 @@ M1 Day 3; M2 Day 4; M3 freeze/tag `m3-prototype` Day 7; M4 supervised Days 8–9
 
 ## Upcoming implementation
 
-The final technology stack and single start command are **not yet chosen**. After the student verifies and approves M1/M2 design decisions, the repository can gain Docker configuration, ingestion API, replicated message cluster, processing workers, 3-node database, read API/dashboard, synthetic generator and monitoring. The selected tools must fit local resources and the exam's explicit replication/fault-test requirements.
+Hosting direction approved in principle: **AWS EC2 Linux VM + Docker Compose**, with MacBook as a development/fallback machine; resource sizing, credit eligibility and AWS costs still require verification. The broker, database, other technologies and single start command are **not yet chosen**. After the student verifies and approves M1/M2 design decisions, the repository can gain Docker configuration, ingestion API, replicated message cluster, processing workers, 3-node database, read API/dashboard, synthetic generator and monitoring. The selected tools must fit local resources and the exam's explicit replication/fault-test requirements.
