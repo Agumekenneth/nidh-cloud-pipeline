@@ -18,7 +18,7 @@
 | k=10 E1 test rate | **Calculated** | 611 / 10 | ~61.1 records/s |
 | k=20 E1 test rate | **Calculated** | 611 / 20 | ~30.55 records/s |
 
-**Critical consistency caveat:** The Part A burst count is rounded. A linear 5-minute 0-to-peak ramp, 15-minute fixed plateau, and 10-minute peak-to-zero ramp at 815/s would yield about **977,?** records; the aggregate and exact profile need to be reconciled explicitly with Annex A, not silently equated. Exact generator rates must follow the examiner's intended test specification or be labelled with an explained assumption.
+**Burst shape cross-check (Calculated):** A linear 5-minute 0-to-815/s ramp, 15-minute fixed plateau, and linear 10-minute 815-to-0/s decay yields 815 × (150 + 900 + 300) = **1,100,250 records**, consistent with Part A's rounded 1.1 million. This assumes **linear ramps**, which must be stated explicitly. The exam does not specify all discrete generator details, so generated counts must be logged and reconciled.
 
 ## Student-completed assumptions required for final sizing
 
