@@ -12,11 +12,31 @@
 | `docker compose version` | `Docker Compose version v2.31.0-desktop.2` | Compose available |
 | `docker info --format 'CPUs={{.NCPU}} Memory={{.MemTotal}}'` | `CPUs=4 Memory=8221085696` | Docker Linux VM sees four logical CPUs and 8,221,085,696 bytes ≈ **7.66 GiB** of RAM |
 
-**Previously reported**, not newly measured: 2.5 GHz dual-core Intel Core i7, 16 GB 2133 MHz LPDDR3, >200 GB free disk.
+**Previously reported**, not newly measured: 2.5 GHz dual-core Intel Core i7, 16 GB 2133 MHz LPDDR3, **163.48 GB disk space reported** in follow-up (not confirmed as total versus available; the earlier >200 GB estimate is superseded).
+
+
+## Follow-up resource inspection (student terminal output, 2026-11-20)
+
+`docker stats --no-stream` found these unrelated **running** project containers (no NIDH service is running):
+
+| Container | Memory reported | CPU snapshot |
+|---|---:|---:|
+| `server-mailpit-1` | 35.8 MiB | 0.00% |
+| `loyce-dairies-db-db-1` | 44.33 MiB | 0.00% |
+| `floci-floci-1` | 165.7 MiB | 1.35% |
+| **Total** | **245.83 MiB = ~0.240 GiB** | **1.35% summed instantaneous values** |
+
+**Calculated:** 245.83 MiB / 7.656 GiB ≈ **3.14%** of Docker-assigned memory. This is **container memory only**, not Docker VM free capacity, and says nothing about a future six-node cluster's peak usage.
+
+`docker system df` reported **16 images (5.979 GB, 3.082 GB reclaimable); 17 containers (3 active; 837.6 MB container footprint, 835.6 MB reclaimable); 2 volumes (114.2 MB, no reclaimable reported); 70 build-cache entries (1.071 GB, all reclaimable)**. These are shared with other projects; **do not prune or delete** containers/volumes belonging to Loyce Dairies or Floci. Stop unrelated services during formal tests **only with the student's approval** and restart them as needed, without deleting data.
+
+`memory_pressure`: **system-wide memory free percentage 67%**, at that snapshot according to macOS. `Swapins=2469436`, `Swapouts=4086627` are **cumulative page counts**, not evidence of active swapping or a current out-of-memory condition; neither represents Docker guest free RAM. No abnormal CPU/RAM use was shown by these three currently running containers.
+
+**Updated feasibility assessment:** Local Docker is a justified test plan, but the full replicated NIDH stack is **not yet proven to fit**; two physical cores and Docker's 7.66 GiB guest allocation remain constraints. No test result should be represented as a completed examination experiment.
 
 ## Assessment against Annex A
 
-Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac has four logical CPU threads but only two physical cores**; label this deviation transparently and use the Annex A lighter-hardware provision as appropriate. Installed physical RAM matches 16 GB, while Docker currently has only 7.66 GiB. Free disk exceeds 40 GB based on the user's prior report.
+Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac has four logical CPU threads but only two physical cores**; label this deviation transparently and use the Annex A lighter-hardware provision as appropriate. Installed physical RAM matches 16 GB, while Docker currently has only 7.66 GiB. Disk space is **reported** as 163.48 GB; clarify whether this is **available/free** space and confirm with `df -h /` before marking the Annex A >=40 GB **free-disk** condition as measured.
 
 `docker info` gives assigned resources, **not spare memory**, measured app throughput, or acceptance of the mandatory three-node database and replicated broker. Do not claim the stack is proven feasible.
 
@@ -24,7 +44,7 @@ Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac ha
 
 - **Measured (student-supplied):** physical cores 2, logical cores 4, Docker guest memory 8,221,085,696 bytes, Docker guest CPUs 4, CLI/Compose versions.
 - **Calculated:** Docker guest memory ≈ 7.66 GiB; physical-to-logical core ratio 2:4.
-- **Student-reported but not rechecked:** host RAM 16 GB and free disk >200 GB.
+- **Student-reported but not rechecked:** host RAM 16 GB; 163.48 GB storage figure (free versus total not confirmed).
 - **Assumed/proposed:** starting workload scale `k=20`, broker/database technology, actual service RSS, safe CPU overhead, selected testable limits.
 
 ## Immediate feasibility gate
