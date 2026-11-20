@@ -47,6 +47,10 @@ flowchart LR
 7. Never claim RPO=0, uptime, latency, failover, or cost without a matching design calculation or test.
 8. No AI tools during the supervised session or panel questioning.
 
+## Hosting decision update — 2026-11-20
+
+The student approved **AWS EC2 + Docker Compose** as the primary prototype execution direction, with the MacBook for development and fallback. See [ADR-001](decisions/ADR-001-prototype-hosting.md) and [AWS execution readiness plan](milestone-3/AWS_EXECUTION_PLAN.md). Single EC2 hosting does **not** prove physical AZ fault tolerance. Instance size and costs are **Assumed/pending**, not verified facts. Database/broker decisions remain open for M2.
+
 ## First approval gate
 - [ ] Student verifies this roadmap against Moodle deadline announcements.
 - [ ] M1 requirements traced (see `milestone-1/REQUIREMENTS_MATRIX.md`).
