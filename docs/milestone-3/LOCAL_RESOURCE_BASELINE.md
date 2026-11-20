@@ -1,0 +1,46 @@
+# Local Docker host — first resource baseline (2026-11-20)
+
+**Status:** Student-supplied terminal measurements, NOT independently benchmarked. No examination workload, cluster components or fault test has been run yet. Record the command evidence in the experiment log when actual tests begin.
+
+## Raw command results
+
+| Command | Reported output | Interpretation |
+|---|---|---|
+| `sysctl -n hw.physicalcpu` | `2` | Two physical processor cores |
+| `sysctl -n hw.logicalcpu` | `4` | Four logical processors (Hyper-Threading); this does **not** mean four physical cores |
+| `docker --version` | `Docker version 27.4.0, build bde2b89` | Docker CLI installed |
+| `docker compose version` | `Docker Compose version v2.31.0-desktop.2` | Compose available |
+| `docker info --format 'CPUs={{.NCPU}} Memory={{.MemTotal}}'` | `CPUs=4 Memory=8221085696` | Docker Linux VM sees four logical CPUs and 8,221,085,696 bytes ≈ **7.66 GiB** of RAM |
+
+**Previously reported**, not newly measured: 2.5 GHz dual-core Intel Core i7, 16 GB 2133 MHz LPDDR3, >200 GB free disk.
+
+## Assessment against Annex A
+
+Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac has four logical CPU threads but only two physical cores**; label this deviation transparently and use the Annex A lighter-hardware provision as appropriate. Installed physical RAM matches 16 GB, while Docker currently has only 7.66 GiB. Free disk exceeds 40 GB based on the user's prior report.
+
+`docker info` gives assigned resources, **not spare memory**, measured app throughput, or acceptance of the mandatory three-node database and replicated broker. Do not claim the stack is proven feasible.
+
+## Measured / calculated / assumed labels
+
+- **Measured (student-supplied):** physical cores 2, logical cores 4, Docker guest memory 8,221,085,696 bytes, Docker guest CPUs 4, CLI/Compose versions.
+- **Calculated:** Docker guest memory ≈ 7.66 GiB; physical-to-logical core ratio 2:4.
+- **Student-reported but not rechecked:** host RAM 16 GB and free disk >200 GB.
+- **Assumed/proposed:** starting workload scale `k=20`, broker/database technology, actual service RSS, safe CPU overhead, selected testable limits.
+
+## Immediate feasibility gate
+
+1. In Docker Desktop **Settings → Resources**, inspect assigned RAM/CPU, do not automatically assign all 16 GB to Docker. Keep adequate macOS headroom, observe memory pressure and swap. The existing allocation is ~7.66 GiB.
+2. Run `docker ps`, `docker stats --no-stream`, `docker system df` and `memory_pressure` before running the cluster; record time, memory pressure and background services. Avoid exposing credentials/logging unrelated private containers in submitted evidence.
+3. **M2 comparison:** prioritize broker candidates that satisfy **3 logical partitions and independently stoppable replicated nodes**, and DB candidates that satisfy **3 actually replicated distributed nodes**; verify licences and official docs. RabbitMQ *super streams* are a credible partitioned-stream candidate; distinguish them from ordinary quorum queues. Redpanda's production per-core memory recommendations make a three-broker local deployment a resource concern, though a development configuration can differ.
+4. Test broker quorum and database replicas **separately**, then jointly; record container memory/CPU, health and recovery. Do not downgrade node counts because the laptop is limited.
+5. If pressure/OOM or tests fail, use the Annex A approved lighter alternatives / academic lab, or revisit AWS through a NEW ADR. No infrastructure deployment has been authorized by these measurements.
+6. Freeze actual k after proof: k is one of {20,10,5,2,1}. E3 still mandates 200 virtual users, Annex C twenty kill cycles, and E1 three ten-minute repeats.
+
+## Sources / caveats
+
+- Examination: UCU DSC3219 Advent 2026 examination paper Annex A.
+- Docker Desktop resources: https://docs.docker.com/desktop/settings-and-maintenance/settings/
+- RabbitMQ partitioned super streams, stream replication and confirms: https://www.rabbitmq.com/docs/streams
+- Redpanda current self-managed broker memory sizing: https://docs.redpanda.com/streaming/current/deploy/redpanda/manual/production/requirements/
+
+**AI assistance:** ChatGPT interpreted student terminal results and wrote this preliminary baseline; the student must validate and declare significant AI help in each relevant submission.
