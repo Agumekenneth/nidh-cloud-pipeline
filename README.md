@@ -9,6 +9,7 @@ DSC3219 — Cloud and Distributed Systems | Uganda Christian University | Advent
 - [Project roadmap and deadline gates](docs/PROJECT_ROADMAP.md)
 - [ADR-003: current local MacBook + Docker Compose hosting decision](docs/decisions/ADR-003-local-examination-hosting.md)
 - [Local deployment and test plan](docs/milestone-3/LOCAL_EXECUTION_PLAN.md)
+- [Local machine Docker resource baseline](docs/milestone-3/LOCAL_RESOURCE_BASELINE.md)
 - [ADR-001: superseded AWS hosting decision (historical)](docs/decisions/ADR-001-prototype-hosting.md)
 - [Milestone 1 requirements and mark traceability](docs/milestone-1/REQUIREMENTS_MATRIX.md)
 - [Provisional architecture and Mermaid diagrams](docs/milestone-1/ARCHITECTURE_DRAFT.md)
