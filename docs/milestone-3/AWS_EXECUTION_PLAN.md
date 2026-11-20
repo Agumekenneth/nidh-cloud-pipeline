@@ -1,3 +1,5 @@
+> **SUPERSEDED by [LOCAL_EXECUTION_PLAN.md](LOCAL_EXECUTION_PLAN.md) and [ADR-003](../decisions/ADR-003-local-examination-hosting.md). For reference only; do not launch AWS infrastructure based on this document.**
+
 # AWS EC2 + Docker Compose — implementation readiness plan
 
 > **PLANNING ONLY.** No AWS resources have been created or inspected from this repository, and no prototype services have been built, deployed or benchmarked. This document is for the individual's exam-reproducibility workflow. See ADR-001.
