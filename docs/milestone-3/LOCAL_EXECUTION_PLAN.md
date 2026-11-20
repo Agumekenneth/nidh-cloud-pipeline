@@ -21,6 +21,10 @@ flowchart TD
 
 This is *logical* redundancy only: a whole Mac power/host failure stops all replicas. Multi-zone/region protection remains a **production design in M1**, not a local prototype result.
 
+## Host inspection baseline (2026-11-20)
+
+Student measurements: **2 physical cores, 4 logical CPUs, 16 GB host RAM reported, Docker CPUs=4 and Docker RAM=8,221,085,696 bytes (~7.66 GiB)**. Docker Engine 27.4.0; Compose v2.31.0-desktop.2. **Not yet proven** to support the full replicated cluster. See [LOCAL_RESOURCE_BASELINE](LOCAL_RESOURCE_BASELINE.md).
+
 ## Stage 0 — check feasibility before selecting technologies
 
 Run in the Mac terminal, retaining results as environment evidence (no secrets):
