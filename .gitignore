@@ -1,0 +1,20 @@
+# Secrets, local developer files and generated test evidence
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.DS_Store
+*.log
+data/generated/
+evidence/raw/
+docker-volumes/
+.coverage
+dist/
+build/
