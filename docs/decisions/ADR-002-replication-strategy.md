@@ -45,11 +45,11 @@ A DB Raft write protects committed state while the messaging layer protects unpr
 | One DB node hard-stopped (F1) | Remaining two may maintain majority for eligible ranges; retries/latency possible; no ACK loss after drain | Stop DB node; capture reconfiguration and exact reconciliation |
 | DB partition (F5) | Majority side may progress; minority must not independently accept unsafe commits | Isolate 1 DB node; demonstrate majority/minority behavior and recovery |
 | Processor killed mid-batch (F3) | Safe redelivery, replay/unique-key protection; zero logical duplicates | Kill processor, restart, drain and compare IDs |
-| Whole EC2 host fails | **ALL 3 containers for each cluster may fail together.** No single-EC2 host-level high availability or regional RPO=0 claim is justified | Production solution separately places replicas in different AZs; prototype does not prove it |
+| Whole MacBook host fails | **ALL 3 containers for each cluster may fail together.** No single-host high availability or regional RPO=0 claim is justified | Production solution separately places replicas in different AZs; prototype does not prove it |
 
 ## Deployment boundaries
 
-**Exam prototype:** one EC2 Linux VM with separate independently stoppable containers. It demonstrates logical node failure, **not** independent physical hosts/zones.
+**Exam prototype (revised ADR-003):** local MacBook with Docker Compose and independently stoppable broker/DB containers. It demonstrates logical node failure, **not** independent physical hosts/zones. The technologies, version and resource footprint remain subject to Milestone 2 comparison and empirical local feasibility.
 
 **Production proposal:** distinct AZs/hosts for quorum members; explicit regional backup/DR plan with RPO<=5m / RTO<=4h; separately reasoned calculated availability and USD 8,000/month gross cost. Zone failure and full-region outage are not demonstrated by the one-VM prototype.
 
