@@ -11,7 +11,7 @@ These are **provisional, reviewable diagrams**, not approved or submitted examin
 
 ## Verify these technical details before submitting
 
-- The **production drawing** describes different AWS Availability Zones as separate fault domains, while the exam prototype currently targets **three database containers and three broker containers on one EC2 host**. The prototype does *not* prove real AZ resilience, and the drawing must say so.
+- The **production drawing** describes different Availability Zones as separate fault domains, while the exam prototype now targets **replicated broker and database containers on a local MacBook**. The prototype does *not* prove physical-host or AZ resilience; the production diagram remains a design proposal. See ADR-003.
 - Kafka/Redpanda and CockroachDB remain **provisional** until formally compared and approved in Milestone 2. Do not confuse replication factor with the number of logical partitions.
 - Successful ingestion ACK must follow confirmed durability for *every accepted record*. The actual broker's ISR/quorum and API batch failure paths require demonstration. Kafka exactly-once producer options do *not* provide end-to-end exactly-once DB writes.
 - Database replication should be explained at the **range/consensus group** level, not merely as a picture of three containers. CockroachDB range replicas are dynamic; a sketch with DB1/DB2/DB3 does not prove every range has three voters.
