@@ -12,7 +12,7 @@
 | `docker compose version` | `Docker Compose version v2.31.0-desktop.2` | Compose available |
 | `docker info --format 'CPUs={{.NCPU}} Memory={{.MemTotal}}'` | `CPUs=4 Memory=8221085696` | Docker Linux VM sees four logical CPUs and 8,221,085,696 bytes ≈ **7.66 GiB** of RAM |
 
-**Previously reported**, not newly measured: 2.5 GHz dual-core Intel Core i7, 16 GB 2133 MHz LPDDR3, **163.48 GB disk space reported** in follow-up (not confirmed as total versus available; the earlier >200 GB estimate is superseded).
+**Previously reported**, not newly measured: 2.5 GHz dual-core Intel Core i7, 16 GB 2133 MHz LPDDR3, disk reported in subsequent checks as **151 GiB available on the root filesystem** (confirmed with `df -h /`; earlier estimates are superseded).
 
 
 ## Follow-up resource inspection (student terminal output, 2026-11-20)
@@ -34,9 +34,21 @@
 
 **Updated feasibility assessment:** Local Docker is a justified test plan, but the full replicated NIDH stack is **not yet proven to fit**; two physical cores and Docker's 7.66 GiB guest allocation remain constraints. No test result should be represented as a completed examination experiment.
 
+### Root filesystem disk-space verification
+
+Student-provided command:
+
+```text
+$ df -h /
+Filesystem      Size  Used  Avail  Capacity  Mounted on
+/dev/disk1s4s1  466Gi 8.7Gi 151Gi   6%       /
+```
+
+**Measured from provided terminal:** 151 GiB available (roughly 162 GB decimal) on `/`. This is the verified free-space figure for our planning. The root APFS volume may share storage with other volumes, so do not interpret 466Gi - 8.7Gi as unallocated space.
+
 ## Assessment against Annex A
 
-Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac has four logical CPU threads but only two physical cores**; label this deviation transparently and use the Annex A lighter-hardware provision as appropriate. Installed physical RAM matches 16 GB, while Docker currently has only 7.66 GiB. Disk space is **reported** as 163.48 GB; clarify whether this is **available/free** space and confirm with `df -h /` before marking the Annex A >=40 GB **free-disk** condition as measured.
+Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac has four logical CPU threads but only two physical cores**; label this deviation transparently and use the Annex A lighter-hardware provision as appropriate. Installed physical RAM matches 16 GB, while Docker currently has only 7.66 GiB. The student supplied `df -h /`: filesystem size **466 GiB**, used **8.7 GiB**, available **151 GiB**, capacity **6%** as reported. The **151 GiB available** clearly exceeds Annex A's **40 GB free** threshold. APFS/container accounting means size minus used need not equal available; use the tool-reported available figure.
 
 `docker info` gives assigned resources, **not spare memory**, measured app throughput, or acceptance of the mandatory three-node database and replicated broker. Do not claim the stack is proven feasible.
 
@@ -44,7 +56,7 @@ Annex A standard host: >=4 CPU cores, 16 GB RAM, >=40 GB free disk. **The Mac ha
 
 - **Measured (student-supplied):** physical cores 2, logical cores 4, Docker guest memory 8,221,085,696 bytes, Docker guest CPUs 4, CLI/Compose versions.
 - **Calculated:** Docker guest memory ≈ 7.66 GiB; physical-to-logical core ratio 2:4.
-- **Student-reported but not rechecked:** host RAM 16 GB; 163.48 GB storage figure (free versus total not confirmed).
+- **Student-reported but not rechecked:** host RAM 16 GB; the prior ambiguous 163.48 GB storage estimate has been superseded by the `df -h /` measured figure.
 - **Assumed/proposed:** starting workload scale `k=20`, broker/database technology, actual service RSS, safe CPU overhead, selected testable limits.
 
 ## Immediate feasibility gate
