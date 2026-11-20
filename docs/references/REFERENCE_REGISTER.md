@@ -28,3 +28,14 @@
 - [ ] Additional foundational scholarly references for failure detection, consistency and partition trade-offs.
 
 **Exam citation rule:** IEEE style; significant AI assistance declared in each milestone; third-party code/configuration provenance in `THIRD_PARTY.md`.
+
+## AWS hosting references added for ADR-001 (2026-11-20)
+
+| ID | Source and URL | Supports | Verification / limitation |
+|---|---|---|---|
+| SRC-07 | Amazon Web Services, “General purpose instances,” *Amazon EC2 Instance Types*. https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html | EC2 instance characteristics; candidate m6i.2xlarge 8 vCPUs / 32 GiB | Confirm exact instance/region availability and allocation; sizing is **Assumed**, not measured |
+| SRC-08 | Amazon Web Services, “Regions and Zones,” *Amazon EC2 User Guide*. https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html | Availability Zone concept and independent production fault domains | One EC2 host with Docker containers is **not** a multi-zone deployment |
+| SRC-09 | Amazon Web Services, “Managing your costs with AWS Budgets,” *AWS Billing and Cost Management*. https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html | Budgets and alert mechanics | Notifications are **not** a guaranteed spending cap |
+| SRC-10 | Amazon Web Services, “Amazon EC2 instance lifecycle,” *Amazon EC2 User Guide*. https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html | Compute stop/start billing and lifecycle distinctions | Attached EBS volumes may continue to incur charges after compute stops |
+
+**AWS cost figures:** Deliberately not committed here. Before provisioning and before M2 submission, retrieve dated, region-specific unit pricing including EC2/EBS/IPv4/transfer/monitoring. AWS promotional credit is not a deduction from the exam's **gross** USD 8,000/month architecture estimate.
