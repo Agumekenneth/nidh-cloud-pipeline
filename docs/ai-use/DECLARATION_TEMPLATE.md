@@ -12,6 +12,7 @@
 | 2026-11-20 | ChatGPT | Hosting and exam planning; GitHub documentation edits | Drafted ADR-001, AWS execution readiness plan, reference and roadmap updates | **Pending student review** of exam alignment, cost, risks and citations | To be decided |
 | 2026-11-20 | ChatGPT and draw.io diagram tool | Drafted M1 diagrams, data-model candidate, replication reasoning, capacity and availability worksheets | Four editable draw.io XML drafts and supporting M1 documentation | **Pending student review**; verify diagrams/rendering, calculations, references, and exam alignment | To be decided |
 | 2026-11-20 | ChatGPT | Revised deployment from AWS EC2 to local Docker and updated GitHub documents | ADR-003, local test plan, revised roadmap and architecture limitations | **Pending student review** of eligibility, hardware constraints and practical tests | To be decided |
+| 2026-11-20 | ChatGPT | Interpretation of terminal CPU/Docker output and local feasibility planning | Local 2-core/4-thread, 7.66 GiB Docker VM resource baseline and candidate technology considerations | **Student to verify and reproduce for formal test evidence** | To be decided |
 | | | | | | |
 
 **Student declaration (complete truthfully):** “I have disclosed significant AI assistance. I reviewed, verified, modified and understand the material submitted. The project analysis, conclusions, experimental measurements and recommendations are my own. AI output is not cited as an authority.”
