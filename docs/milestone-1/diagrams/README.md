@@ -5,13 +5,14 @@ These are **provisional, reviewable diagrams**, not approved or submitted examin
 | File | Focus | Exam marks |
 |---|---|---|
 | [01-end-to-end-dataflow.drawio](01-end-to-end-dataflow.drawio) | Offline tablet, mock SMS/USSD, isolated sensor/vaccination streams, broker ACK point, processor, DB, read paths, alerts | M1(a), 7 |
-| [02-production-deployment.drawio](02-production-deployment.drawio) | Production AZ placement, logical broker/DB replication, APIs, failover domains, DR note | M1(b), 6 |
+| [02-production-deployment.drawio](02-production-deployment.drawio) | **Primary M1(b):** production placement across three independent Availability Zones, broker and DB replicas, API/worker distribution, quorum notes, DR design target | M1(b), 6 |
+| [02b-local-prototype.drawio](02b-local-prototype.drawio) | **Supporting M1(b):** MacBook/Docker Compose implementation with three broker and three DB containers sharing a single physical host; explicitly limited fault domain | Companion to M1(b) |
 | [03-network-partition-failure.drawio](03-network-partition-failure.drawio) | Pilot failure 2: detect/tolerate/recover/verify; minority versus majority and device clock skew | M1(c), part of 3 |
 | [04-overload-failure.drawio](04-overload-failure.drawio) | Pilot failure 3: retries, buffering, stream isolation and back-pressure | M1(c), part of 3 |
 
 ## Verify these technical details before submitting
 
-- The **production drawing** describes different Availability Zones as separate fault domains, while the exam prototype now targets **replicated broker and database containers on a local MacBook**. The prototype does *not* prove physical-host or AZ resilience; the production diagram remains a design proposal. See ADR-003.
+- The **production drawing** describes broker and database replicas across three separate Availability Zones, while the new [local prototype drawing](02b-local-prototype.drawio) shows **three broker containers and three database containers sharing the MacBook**. The prototype does *not* prove physical-host or AZ resilience; the production diagram remains a design proposal. See ADR-003.
 - Kafka/Redpanda and CockroachDB remain **provisional** until formally compared and approved in Milestone 2. Do not confuse replication factor with the number of logical partitions.
 - Successful ingestion ACK must follow confirmed durability for *every accepted record*. The actual broker's ISR/quorum and API batch failure paths require demonstration. Kafka exactly-once producer options do *not* provide end-to-end exactly-once DB writes.
 - Database replication should be explained at the **range/consensus group** level, not merely as a picture of three containers. CockroachDB range replicas are dynamic; a sketch with DB1/DB2/DB3 does not prove every range has three voters.
