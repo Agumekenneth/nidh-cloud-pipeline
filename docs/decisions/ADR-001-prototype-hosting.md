@@ -1,6 +1,6 @@
 # ADR-001 — Examination prototype hosting
 
-**Status:** Accepted in principle by student on 2026-11-20; EC2 type, Region, costs, quotas, reliability and operational measurements **pending**.  
+**Status:** **SUPERSEDED on 2026-11-20 by [ADR-003](ADR-003-local-examination-hosting.md).** This records an earlier hosting decision for auditability; AWS is no longer the primary examination execution plan. The remaining text is historical, not current instructions.  
 **Branch:** `agume`  
 **Decision subject:** Where to run the DSC3219 NIDH prototype.  
 **Authority:** UCU DSC3219 exam paper, Part A, Part C §C3, Annex A §A1–A3.
