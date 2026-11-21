@@ -34,7 +34,7 @@ else:
 PY
 ```
 
-**Important:** If copying the snippet from GitHub Markdown, make sure the generated `.env` has four separate lines (the Python snippet uses `\\n` escape sequences inside the Python strings).
+**Important:** The Python script must produce four separate lines in `.env`; do not display or commit secrets.
 
 ```bash
 docker compose config --quiet
