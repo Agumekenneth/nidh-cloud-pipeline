@@ -1,6 +1,6 @@
 # M2 — Three-node Apache CouchDB startup feasibility pilot
 
-**Status: NOT EXECUTED.** This Docker Compose project starts three separate CouchDB 3.5.3 containers with independent data volumes, fixed per-container RAM ceilings (768 MiB each), the same Erlang cookie and HTTP authentication settings. **Starting containers does not form a distributed cluster.** Join the nodes only after verifying startup and memory headroom; do not yet claim replication or exam compliance.
+**Status: Initial three-container startup observed in student terminal output on 21 Nov 2026. Actual CouchDB memory usage, API readiness, cluster formation and replication remain unverified.** This Docker Compose project starts three separate CouchDB 3.5.3 containers with independent data volumes, fixed per-container RAM ceilings (768 MiB each), the same Erlang cookie and HTTP authentication settings. **Starting containers does not form a distributed cluster.** Join the nodes only after verifying startup and memory headroom; do not yet claim replication or exam compliance.
 
 The pilot is **isolated**: Compose project name `nidh-m2-couchdb`, and CouchDB is only exposed at `http://127.0.0.1:15984` on the host. It does not connect to, modify, or delete the existing Loyce PostgreSQL, RabbitMQ or Floci containers.
 
@@ -25,10 +25,10 @@ if p.exists():
     print("Existing .env preserved")
 else:
     p.write_text(
-        "NIDH_COUCH_USER=nidh_lab\\n"
-        + "NIDH_COUCH_PASSWORD=" + secrets.token_urlsafe(24) + "\\n"
-        + "NIDH_COUCH_SECRET=" + secrets.token_hex(32) + "\\n"
-        + "NIDH_COUCH_COOKIE=" + secrets.token_hex(32) + "\\n"
+        "NIDH_COUCH_USER=nidh_lab\n"
+        + "NIDH_COUCH_PASSWORD=" + secrets.token_urlsafe(24) + "\n"
+        + "NIDH_COUCH_SECRET=" + secrets.token_hex(32) + "\n"
+        + "NIDH_COUCH_COOKIE=" + secrets.token_hex(32) + "\n"
     )
     print("Created local CouchDB credentials in .env")
 PY
