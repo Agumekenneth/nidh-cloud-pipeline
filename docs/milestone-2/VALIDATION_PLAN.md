@@ -1,5 +1,7 @@
 # Milestone 2 — Technology decision and local feasibility validation
 
+> **CURRENT STATUS (22 Nov 2026):** The preliminary candidate lists below are historical. Actual tested choices: RabbitMQ 4.3.8 with three hash-routed quorum queues (three voting replicas each), and CockroachDB v26.2.12 with three live nodes and verified SQL range replication. Broker publisher-confirm, single-node graceful/SIGKILL fault and UUID retention checks passed; CockroachDB sequential integrity, graceful node outage and recovery passed. CouchDB was removed locally. Final M2 report, cost model, tool-named diagram and Moodle submission remain outstanding. Do not infer M3 readiness or full E1–E6 completion.
+
 > **Pilot update (21 November 2026):** The first practical broker test now uses **RabbitMQ 4.3.8, three independently stoppable nodes, and a planned 3-queue quorum-shard topology behind a built-in `x-modulus-hash` exchange**, rather than automatically adopting RabbitMQ Super Streams. Stronger per-confirmation quorum-queue durability is the motivation. The committed setup at [experiments/m2-rabbitmq](../../experiments/m2-rabbitmq/README.md) currently **only provisions three broker containers**; logical partitions and quorum queues remain **to be configured and verified after initial memory/cluster measurements**. Kafka/Redpanda and Super Streams remain comparators. This is not yet a final M2 stack decision.
 
 **Status:** Proposed evaluation plan, not an implementation or an exam submission.  
