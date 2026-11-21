@@ -1,0 +1,48 @@
+# Independent M2 database feasibility pilot; starts three standalone containers.
+# They do NOT form one CouchDB cluster until _cluster_setup is completed.
+name: nidh-m2-couchdb
+x-couchdb: &couchdb-common
+  image: couchdb:3.5.3
+  restart: "no"
+  mem_limit: 768m
+  environment: &couchdb-env
+    COUCHDB_USER: ${NIDH_COUCH_USER:?Configure .env before starting}
+    COUCHDB_PASSWORD: ${NIDH_COUCH_PASSWORD:?Configure .env before starting}
+    COUCHDB_SECRET: ${NIDH_COUCH_SECRET:?Configure .env before starting}
+    COUCHDB_ERLANG_COOKIE: ${NIDH_COUCH_COOKIE:?Configure .env before starting}
+  volumes:
+    - ./cluster.ini:/opt/couchdb/etc/local.d/cluster.ini:ro
+services:
+  couch1:
+    <<: *couchdb-common
+    hostname: couch1
+    environment:
+      <<: *couchdb-env
+      NODENAME: couch1
+    ports:
+      - "127.0.0.1:15984:5984"
+    volumes:
+      - couch1-data:/opt/couchdb/data
+      - ./cluster.ini:/opt/couchdb/etc/local.d/cluster.ini:ro
+  couch2:
+    <<: *couchdb-common
+    hostname: couch2
+    environment:
+      <<: *couchdb-env
+      NODENAME: couch2
+    volumes:
+      - couch2-data:/opt/couchdb/data
+      - ./cluster.ini:/opt/couchdb/etc/local.d/cluster.ini:ro
+  couch3:
+    <<: *couchdb-common
+    hostname: couch3
+    environment:
+      <<: *couchdb-env
+      NODENAME: couch3
+    volumes:
+      - couch3-data:/opt/couchdb/data
+      - ./cluster.ini:/opt/couchdb/etc/local.d/cluster.ini:ro
+volumes:
+  couch1-data:
+  couch2-data:
+  couch3-data:

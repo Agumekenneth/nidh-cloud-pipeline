@@ -1,0 +1,64 @@
+# Three-node CockroachDB *local feasibility pilot* (not production-ready).
+# Separate Compose project; does not touch RabbitMQ / Loyce / Floci.
+# WARNING: --insecure is only acceptable for synthetic localhost experiments.
+# 3 nodes are individually stoppable; one MacBook is NOT physical-zone resilience.
+name: nidh-m2-cockroachdb
+
+x-common: &roach-common
+  image: cockroachdb/cockroach:v26.2.12
+  restart: "no"
+  mem_limit: 1536m
+
+services:
+  roach1:
+    <<: *roach-common
+    hostname: roach1
+    command:
+      - start
+      - --insecure
+      - --store=/cockroach/cockroach-data
+      - --listen-addr=0.0.0.0:26257
+      - --advertise-addr=roach1:26257
+      - --http-addr=0.0.0.0:8080
+      - --join=roach1:26257,roach2:26257,roach3:26257
+      - --cache=128MiB
+      - --max-sql-memory=128MiB
+    volumes:
+      - roach1-data:/cockroach/cockroach-data
+    ports:
+      - "127.0.0.1:26259:26257"
+      - "127.0.0.1:18080:8080"
+  roach2:
+    <<: *roach-common
+    hostname: roach2
+    command:
+      - start
+      - --insecure
+      - --store=/cockroach/cockroach-data
+      - --listen-addr=0.0.0.0:26257
+      - --advertise-addr=roach2:26257
+      - --http-addr=0.0.0.0:8080
+      - --join=roach1:26257,roach2:26257,roach3:26257
+      - --cache=128MiB
+      - --max-sql-memory=128MiB
+    volumes:
+      - roach2-data:/cockroach/cockroach-data
+  roach3:
+    <<: *roach-common
+    hostname: roach3
+    command:
+      - start
+      - --insecure
+      - --store=/cockroach/cockroach-data
+      - --listen-addr=0.0.0.0:26257
+      - --advertise-addr=roach3:26257
+      - --http-addr=0.0.0.0:8080
+      - --join=roach1:26257,roach2:26257,roach3:26257
+      - --cache=128MiB
+      - --max-sql-memory=128MiB
+    volumes:
+      - roach3-data:/cockroach/cockroach-data
+volumes:
+  roach1-data:
+  roach2-data:
+  roach3-data:

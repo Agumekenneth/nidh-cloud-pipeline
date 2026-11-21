@@ -47,6 +47,10 @@ flowchart LR
 7. Never claim RPO=0, uptime, latency, failover, or cost without a matching design calculation or test.
 8. No AI tools during the supervised session or panel questioning.
 
+## Current hosting decision — 2026-11-20
+
+The student has **revised the primary prototype deployment to local MacBook + Docker Compose**, subject to a measured hardware/cluster feasibility gate. See [ADR-003](decisions/ADR-003-local-examination-hosting.md) and [LOCAL_EXECUTION_PLAN](milestone-3/LOCAL_EXECUTION_PLAN.md). [ADR-001](decisions/ADR-001-prototype-hosting.md) and the AWS execution plan are retained as superseded decision history. The local host has a reported dual-core i7 and 16 GB RAM, below Annex A's standard 4-CPU-core machine specification; Annex A explicitly permits lighter equivalents/scale divisor changes for smaller hardware, but still requires 3 database nodes, replicated broker nodes and 3 logical partitions. **Start with k=20 as a proposal**, measure resources before finalizing. The production architecture continues to show AZ/region resilience as *design only*, not a local test claim. Database/broker selections remain open for M2.
+
 ## First approval gate
 - [ ] Student verifies this roadmap against Moodle deadline announcements.
 - [ ] M1 requirements traced (see `milestone-1/REQUIREMENTS_MATRIX.md`).

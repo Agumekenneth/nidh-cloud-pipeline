@@ -1,0 +1,67 @@
+# Local Milestone 2 feasibility pilot, isolated from other Docker projects.
+# Three RabbitMQ nodes do NOT demonstrate host/AZ tolerance on one MacBook.
+name: nidh-m2-rabbitmq
+
+x-common: &rabbit-common
+  image: rabbitmq:4.3.8-management
+  restart: "no"
+  mem_limit: 1024m
+  environment: &rabbit-env
+    RABBITMQ_ERLANG_COOKIE: ${NIDH_RMQ_COOKIE:?Create the local .env file first}
+    RABBITMQ_DEFAULT_USER: ${NIDH_RMQ_USER:?Create the local .env file first}
+    RABBITMQ_DEFAULT_PASS: ${NIDH_RMQ_PASSWORD:?Create the local .env file first}
+  configs:
+    - source: rabbit-conf
+      target: /etc/rabbitmq/rabbitmq.conf
+  healthcheck:
+    test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+    interval: 15s
+    timeout: 10s
+    retries: 20
+    start_period: 25s
+
+services:
+  rmq1:
+    <<: *rabbit-common
+    hostname: rmq1
+    environment:
+      <<: *rabbit-env
+      RABBITMQ_NODENAME: rabbit@rmq1
+    ports:
+      - "127.0.0.1:15682:15672"
+      - "127.0.0.1:5673:5672"
+    volumes:
+      - rmq1-data:/var/lib/rabbitmq
+
+  rmq2:
+    <<: *rabbit-common
+    hostname: rmq2
+    environment:
+      <<: *rabbit-env
+      RABBITMQ_NODENAME: rabbit@rmq2
+    depends_on:
+      rmq1:
+        condition: service_healthy
+    volumes:
+      - rmq2-data:/var/lib/rabbitmq
+
+  rmq3:
+    <<: *rabbit-common
+    hostname: rmq3
+    environment:
+      <<: *rabbit-env
+      RABBITMQ_NODENAME: rabbit@rmq3
+    depends_on:
+      rmq1:
+        condition: service_healthy
+    volumes:
+      - rmq3-data:/var/lib/rabbitmq
+
+configs:
+  rabbit-conf:
+    file: ./rabbitmq.conf
+
+volumes:
+  rmq1-data:
+  rmq2-data:
+  rmq3-data:
