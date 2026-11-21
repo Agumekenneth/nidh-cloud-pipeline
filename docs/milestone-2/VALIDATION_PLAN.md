@@ -1,5 +1,7 @@
 # Milestone 2 — Technology decision and local feasibility validation
 
+> **Pilot update (21 November 2026):** The first practical broker test now uses **RabbitMQ 4.3.8, three independently stoppable nodes, and a planned 3-queue quorum-shard topology behind a built-in `x-modulus-hash` exchange**, rather than automatically adopting RabbitMQ Super Streams. Stronger per-confirmation quorum-queue durability is the motivation. The committed setup at [experiments/m2-rabbitmq](../../experiments/m2-rabbitmq/README.md) currently **only provisions three broker containers**; logical partitions and quorum queues remain **to be configured and verified after initial memory/cluster measurements**. Kafka/Redpanda and Super Streams remain comparators. This is not yet a final M2 stack decision.
+
 **Status:** Proposed evaluation plan, not an implementation or an exam submission.  
 **Exam basis:** DSC3219 Part B M2, Annex A and Annex C.  
 **Host measured by student:** 2 physical cores / 4 logical CPUs, 16 GB physical RAM, Docker VM ≈7.66 GiB, 151 GiB available on root filesystem.  
