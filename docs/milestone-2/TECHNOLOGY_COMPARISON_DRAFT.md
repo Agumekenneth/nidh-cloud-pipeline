@@ -1,5 +1,7 @@
 # Milestone 2 — Technology shortlisting and defensible selection (WORKING DRAFT)
 
+> **SUPERSEDED SHORTLIST (22 Nov 2026):** The earlier RabbitMQ Super Streams and CouchDB recommendations below are retained solely for comparison history. Tested preferred candidates are **RabbitMQ 4.3.8 three partitioned quorum queues with x-modulus-hash routing** and **CockroachDB v26.2.12 three-node distributed SQL**. See the newer evidence files in `docs/milestone-2/`. This is not the final <=6-page selection report; pricing, citations, privacy and updated named architecture still need sign-off.
+
 > **Status: evidence-based shortlist, NOT an approved final stack or submitted M2 report.** All performance and resource-suitability claims are unverified locally until the actual multi-node test. The exam and Annexes A–C remain authoritative. Final M2 report has a **6-page limit**, **4–6 justified comparisons including the datastore**, traceability, gross <=USD 8,000/month infrastructure cost and privacy analysis.
 
 ## Reconfirmed development constraints
