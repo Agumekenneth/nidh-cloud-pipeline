@@ -54,3 +54,12 @@
 - Exam paper, Part B Milestone 2 and Annexes A–C (primary requirements).
 
 **No benchmarks have yet been run and no final broker/database was selected.**
+
+## M2 completion — push and merge reminder
+
+User-requested workflow at final M2 sign-off (not now):
+
+1. Check official **Day 4** Moodle deadline; finalise the maximum-six-page technology selection report, five required content areas, tool-labelled diagram, IEEE citations and AI-use disclosure; submit the milestone by its actual deadline.
+2. Verify no local secrets or raw synthetic evidence files are tracked; `git status`, commit, and `git push origin agume`.
+3. Open a GitHub pull request with **base: main**, **compare: agume**; inspect changes and any conflicts; merge only after approval.
+4. Verify updated remote main branch. The `m3-prototype` tag is **Day 7 M3 freeze**, not a M2 tag; create it only at prototype readiness.
