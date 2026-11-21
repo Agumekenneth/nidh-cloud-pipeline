@@ -1,6 +1,6 @@
 # M2 broker feasibility test — isolated three-node RabbitMQ cluster
 
-**Status:** Unexecuted pilot infrastructure committed for student testing. **Not** a completed M3 broker component, an accepted stack selection, or evidence of passing the exam. Docker Compose project name: `nidh-m2-rabbitmq`. All containers/volumes belong to this separate project; existing Loyce/Floci resources are not touched.
+**Status:** Three-node cluster **started and verified in student output (21 Nov 2026)**; partitioning, replicated queue membership and failover remain untested. **Not** a completed M3 broker component, an accepted stack selection, or evidence of passing the exam. Docker Compose project name: `nidh-m2-rabbitmq`. All containers/volumes belong to this separate project; existing Loyce/Floci resources are not touched.
 
 ## Rationale
 
@@ -45,6 +45,25 @@ docker stats --no-stream
 ```
 
 **Stop at this gate.** Look for **3 running RabbitMQ nodes** (not three independent one-node clusters), and record actual container CPU/RAM. A health check alone proves only a running node.
+
+## Verified cluster results (21 November 2026)
+
+The user's terminal showed all three RabbitMQ 4.3.8 nodes healthy and members of one cluster, with no alarms/partitions. Idle aggregate RabbitMQ memory was **361.7 MiB**. See [measured baseline](../../docs/milestone-2/RABBITMQ_CLUSTER_BASELINE.md). This **does not verify message partitioning or quorum data replication**.
+
+## Next step — create three logical quorum-queue partitions
+
+From this directory, while the three nodes are healthy:
+
+```bash
+python3 setup_partitions.py
+docker compose exec rmq1 rabbitmqctl list_queues name type state
+for i in 0 1 2; do
+  docker compose exec rmq1 rabbitmq-queues quorum_status --vhost / "nidh.vaccination.p${i}"
+done
+docker stats --no-stream
+```
+
+The script uses **only Python's standard library** and the management API at `127.0.0.1:15682`, reads local `.env` secrets without displaying them, and configures one `x-modulus-hash` exchange with three bindings to **durable quorum queues, initial group size 3**. Declaring a queue with three intended members does **not** prove three actual online replicas: inspect the quorum-status commands. The script is repeatable without intentionally deleting resources. Do not run destructive fault tests yet.
 
 ## What comes after a healthy cluster
 
