@@ -9,10 +9,14 @@
 | M1-01 | End-to-end data-flow diagram | 7 | `diagrams/01-end-to-end-dataflow.drawio`; final exported drawing pending | Offline tablets, SMS/USSD, sensors, separate streams, durability, processor, DB, alerts, reads, dashboard; normal and exception paths | OPEN |
 | M1-02 | Deployment diagram with nodes, zones and replication | 6 | `diagrams/02-production-deployment.drawio`; final export pending | Physical failure domains, broker+DB replicas, quorum/leader behavior, backups/DR, load balancing, no undocumented SPOFs | OPEN |
 | M1-03 | Failure table for all **five pilot failures**, with detect/tolerate/recover/verify, and **two annotated drawings** | 3 | `FAILURE_AND_TEST_MAP.md` + `diagrams/03-network-partition-failure.drawio`, `04-overload-failure.drawio` | Includes disk outage/planned shutdown, split-brain/clock drift, retry storm/sensor contention, duplicates/hot partitions, read/write interference | OPEN |
-| M1-04 | Data model, **no more than one page** | 2 | `DATA_MODEL_DRAFT.md` (not yet student-approved or <=1-page exported) | Record identities, fields, indexes, uniqueness, version/conflicts, partition keys, aggregate and sensor models | OPEN |
-| M1-05 | Capacity estimate with workings, **no more than one page** | 1 | `CAPACITY_WORKSHEET.md` distilled to one-page submission | Shows rates, burst, storage assumptions, replicas, overhead and headroom | OPEN |
-| M1-06 | Exact acknowledgement stage and disaster-recovery summary | 1 | `ARCHITECTURE_DRAFT.md` and `AVAILABILITY_AND_DR_WORKSHEET.md` | Acknowledgement after a named durable step; single fault RPO=0/RTO<=30 min; regional RPO<=5 min/RTO<=4 h (design only) | OPEN |
-| M1-07 | Written justification **<=4 pages** (diagrams/failure table/calculation appendices excluded) | supporting | Student-authored justification | Every selection explained with distributed-systems principles and IEEE citations; within limit | OPEN |
+| M1-04 | Data model, **no more than one page** | 2 | `DATA_MODEL_ONE_PAGE.md` candidate (print page count and approval pending) | Record identities, fields, indexes, uniqueness, version/conflicts, partition keys, aggregate and sensor models | OPEN |
+| M1-05 | Capacity estimate with workings, **no more than one page** | 1 | `CAPACITY_ONE_PAGE.md` candidate (print page count pending) | Shows rates, burst, storage assumptions, replicas, overhead and headroom | OPEN |
+| M1-06 | Exact acknowledgement stage and disaster-recovery summary | 1 | `ACKNOWLEDGEMENT_AND_DR_SUMMARY.md`; supporting `AVAILABILITY_AND_DR_WORKSHEET.md` | Acknowledgement after a named durable step; single fault RPO=0/RTO<=30 min; regional RPO<=5 min/RTO<=4 h (design only) | OPEN |
+| M1-07 | Written justification **<=4 pages** (diagrams/failure table/calculation appendices excluded) | supporting | `TECHNICAL_JUSTIFICATION_DRAFT.md` for independent student revision | Every selection explained with distributed-systems principles and IEEE citations; within limit | OPEN |
+
+## Draft pack index
+
+See [SUBMISSION_PACK_INDEX.md](SUBMISSION_PACK_INDEX.md). The existence of a file is **not** verified completion; actual page counts, correct technology semantics, and student approval are pending.
 
 ## Cross-cutting design obligations from Part A / M1 instructions
 
