@@ -27,3 +27,9 @@
 - [ ] Include the examination's required submission integrity declarations **when preparing the formal submission**, rather than inserting boilerplate into each working document.
 
 **No claim of completed performance testing or achieved availability is made by these drafts.**
+
+## Compiled PDF review package — 21 November 2026
+
+The conversation-generated review package has **14 pages**: a **10-page design pack** (cover, five printable vector diagrams, five-failure matrix, one-page data model, one-page capacity estimate, ACK/DR summary) and a **separate four-page technical justification**. These binary PDFs were generated for chat delivery and **are not committed to GitHub**. The print-oriented vector diagrams are faithful companion redrafts, not identical exports from the editable .drawio XML source.
+
+**Outstanding approval gates:** student checks graphic fidelity to the .drawio diagrams, specific selected broker/database consistency and replication semantics, the exact Annex C reconciliation treatment of acknowledged UUIDs and canonical dose conflicts, official Day 1/Day 3 dates, final IEEE bibliography and source support, and the course-required per-submission declaration before submission. No infrastructure testing, replication reliability or measured uptime is claimed.
