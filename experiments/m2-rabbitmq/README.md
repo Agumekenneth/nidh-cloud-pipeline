@@ -73,6 +73,19 @@ The script uses **only Python's standard library** and the management API at `12
 4. Publish a batch with publisher confirms, stop one broker node, test the majority's survival, restart, replay stable UUIDs and reconcile. **Do not run the destructive kill tests before collecting a baseline.**
 5. Repeat resource test for CouchDB separately, then both clusters jointly. Keep every result labelled **Measured**, **Assumed**, or **Calculated**.
 
+## Publisher confirmation script correction — 21 Nov 2026
+
+The first `python test_publish_confirms.py --count 60` attempt stopped after one record with `FAILED: No positive broker confirmation for record ...`. This was an **incorrect test assertion**, not evidence of broker Nack: `pika.BlockingChannel.basic_publish()` with `channel.confirm_delivery()` returns `None` when successful in Pika 1.5.0, and raises `UnroutableError` or `NackError` for non-confirmed/unroutable cases. The earlier script demanded `True`. **A single event may have been persisted before the false-negative failure; do not delete it or purge the queues.** The corrected script takes a fresh before/after queue-depth baseline, preserving earlier messages.
+
+To repeat the smoke test safely after pulling `agume`:
+
+```bash
+python -m pip install -r requirements.txt
+python test_publish_confirms.py --count 60
+```
+
+The Pika `BlockingConnection` deprecation warning is non-fatal. This smoke test does **not** prove node-failure durability, at-least-once consumer correctness or full-system RPO.
+
 ## Useful non-destructive commands
 
 ```bash
