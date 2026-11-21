@@ -30,6 +30,8 @@
 
 ## Compiled PDF review package — 21 November 2026
 
-The conversation-generated review package has **14 pages**: a **10-page design pack** (cover, five printable vector diagrams, five-failure matrix, one-page data model, one-page capacity estimate, ACK/DR summary) and a **separate four-page technical justification**. These binary PDFs were generated for chat delivery and **are not committed to GitHub**. The print-oriented vector diagrams are faithful companion redrafts, not identical exports from the editable .drawio XML source.
+**[Complete 14-page review PDF](NIDH_M1_Complete_Review_Package.pdf)** — committed to the `agume` branch as a GitHub binary file; use this exact PDF for the current review snapshot.
+
+The conversation-generated review package has **14 pages**: a **10-page design pack** (cover, five printable vector diagrams, five-failure matrix, one-page data model, one-page capacity estimate, ACK/DR summary) and a **separate four-page technical justification**. The **complete review PDF is now committed to GitHub**; other separate PDF exports remain chat-delivered only. The print-oriented vector diagrams are faithful companion redrafts, not identical exports from the editable .drawio XML source.
 
 **Outstanding approval gates:** student checks graphic fidelity to the .drawio diagrams, specific selected broker/database consistency and replication semantics, the exact Annex C reconciliation treatment of acknowledged UUIDs and canonical dose conflicts, official Day 1/Day 3 dates, final IEEE bibliography and source support, and the course-required per-submission declaration before submission. No infrastructure testing, replication reliability or measured uptime is claimed.
