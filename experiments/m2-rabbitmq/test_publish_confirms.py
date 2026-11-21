@@ -100,7 +100,11 @@ def main() -> int:
                 "dose_no": 1,
                 "synthetic": True,
             }, separators=(",", ":")).encode()
-            confirmed = channel.basic_publish(
+            # Pika BlockingChannel's confirm mode waits synchronously for Basic.Ack.
+            # Successful publishes return None in Pika 1.5.0; Nack/Return
+            # produce NackError/UnroutableError rather than returning False.
+            # Never interpret a bare None as confirmation without confirm_delivery().
+            result = channel.basic_publish(
                 exchange=EXCHANGE,
                 routing_key=child,
                 body=body,
@@ -112,8 +116,11 @@ def main() -> int:
                     timestamp=int(time.time()),
                 ),
             )
-            if confirmed is not True:
-                raise RuntimeError(f"No positive broker confirmation for record {record_id}")
+            # The blocking publisher-confirm API does NOT return True to signal
+            # broker acceptance. Catch explicit negative returns defensively
+            # for other supported Pika versions; successful 1.5.0 calls return None.
+            if result is False:
+                raise RuntimeError(f"Broker returned a negative publish result for {record_id}")
             ids.append(record_id)
     finally:
         if connection.is_open:
@@ -137,7 +144,7 @@ def main() -> int:
         "after_depth": after,
         "depth_increase": delta,
         "record_ids": ids,
-        "notes": "No consumer, crash or durable-recovery test performed. Counts are API snapshots.",
+        "notes": "Pika blocking publisher-confirm calls completed without NackError/UnroutableError; no consumer, crash or durable-recovery test performed. Counts are API snapshots.",
     }
     dest = ROOT / "evidence" / "raw" / "m2-rabbitmq"
     dest.mkdir(parents=True, exist_ok=True)
