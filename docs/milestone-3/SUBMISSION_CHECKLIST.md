@@ -23,7 +23,7 @@
 - [x] Five-minute demonstration outline prepared in `docs/milestone-3/DEMO_GUIDE.md`.
 
 ## Before submission — human actions or outstanding verification
-- [ ] Student reviews AI-use declaration and contribution log for accurate disclosure, authorship attribution and any institution-required format.
+- [x] Student confirmed review of the AI-use declaration, contribution log and project documents in conversation on 2026-11-22; this records the student's confirmation, not an independently signed attestation.
 - [ ] Check CockroachDB licence status privately and whether academic Enterprise Free eligibility/grace rules affect exam tests; do **not** commit licence keys.
 - [ ] Check licence notices of redistributed dependencies as applicable; `THIRD_PARTY.md` is **not** a complete SBOM or legal certification.
 - [ ] Record and review demonstration **no longer than five minutes**, with synthetic data only; avoid exposed credentials.
