@@ -47,6 +47,39 @@ This version's **CSL must not be misidentified as the older BSL**. Source availa
 4. Local `--insecure` CockroachDB and password-backed plaintext AMQP connections are for **fully synthetic localhost** experiments only. No real health data, SMS transmission or production deployment is authorized.
 5. The assistant helped design and draft M3 code, tests and documentation. That assistance should be declared in **each affected milestone's AI-use statement** and the individual contribution log; do not misrepresent AI output as a journal/reference authority.
 
+
+## Student-observed Python environment snapshot (2026-11-22)
+
+The student ran `source prototype/.venv/bin/activate` followed by `python -m pip list --format=freeze` in the NIDH project directory. The output below is **the full 23-distribution installed inventory reported by that command**, not a claim that each licence was individually audited. **All seven declared top-level dependencies in `prototype/requirements.txt` match the observed installed versions.** The `psycopg[binary]` extra also installed `psycopg-binary==3.2.12`. The other entries are indirect dependencies or packaging tooling. Some transitive versions are not pinned in the direct requirements; installing on a different date or platform may resolve differently.
+
+| Installed distribution | Observed version | Provenance category |
+|---|---|---|
+| annotated-types | 0.8.0 | Indirect |
+| anyio | 4.16.0 | Indirect |
+| certifi | 2026.11.20 | Indirect |
+| click | 8.5.1 | Indirect |
+| fastapi | 0.115.12 | Direct requirement |
+| h11 | 0.16.0 | Indirect |
+| httpcore | 1.0.9 | Indirect |
+| httpx | 0.28.1 | Direct requirement |
+| idna | 3.20 | Indirect |
+| iniconfig | 2.3.1 | Indirect |
+| packaging | 26.3 | Indirect |
+| pika | 1.5.0 | Direct requirement |
+| pip | 24.2 | Packaging tooling |
+| pluggy | 1.7.0 | Indirect |
+| psycopg | 3.2.12 | Direct requirement |
+| psycopg-binary | 3.2.12 | Resolved from required `psycopg[binary]` extra |
+| pydantic | 2.11.4 | Direct requirement |
+| pydantic_core | 2.33.2 | Indirect |
+| pytest | 8.3.5 | Direct requirement |
+| starlette | 0.46.2 | Indirect |
+| typing_extensions | 4.16.0 | Indirect |
+| typing-inspection | 0.4.5 | Indirect |
+| uvicorn | 0.34.2 | Direct requirement |
+
+**Remaining evidence and legal checks:** run `python -m pip check` to check installed dependency constraints; capture the actual local Docker image digests for `rabbitmq:4.3.8-management` and `cockroachdb/cockroach:v26.2.12`; capture the installed Docker Compose version; inspect individual transitive-package licence metadata and redistributed notices before claiming the full SBOM/licence audit is complete. Do not treat `pip list` as `pip check`, and do not publish database licence strings or credentials.
+
 ## Local verification actions still required
 
 Run from the project root in the student's Mac terminal (these commands are read-only and must not print tokens or licence keys):
