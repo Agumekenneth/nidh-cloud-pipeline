@@ -16,6 +16,7 @@ from typing import Annotated
 import pika
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from monitoring.stats import RECORDER
 
 QUEUE = "nidh.m3.sensor.readings"
 router = APIRouter()
@@ -102,13 +103,16 @@ def publish_sensor(reading: SensorReading) -> float:
 
 @router.post("/v1/sensors/readings")
 def ingest_sensor(reading: SensorReading):
+    RECORDER.request("sensor")
     try:
         duration_ms = publish_sensor(reading)
     except Exception as exc:
+        RECORDER.failure("sensor")
         raise HTTPException(status_code=503, detail={
             "error": "sensor_broker_confirmation_not_complete",
             "retry": "Retry with identical sensor_id and ts; outcome is uncertain",
         }) from exc
+    RECORDER.success("sensor", 1, duration_ms)
     return {
         "status": "acknowledged",
         "ack_stage": "rabbitmq_sensor_quorum_publisher_confirm",
