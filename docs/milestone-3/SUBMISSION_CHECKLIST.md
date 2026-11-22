@@ -24,7 +24,8 @@
 
 ## Before submission — human actions or outstanding verification
 - [x] Student confirmed review of the AI-use declaration, contribution log and project documents in conversation on 2026-11-22; this records the student's confirmation, not an independently signed attestation.
-- [ ] Check CockroachDB licence status privately and whether academic Enterprise Free eligibility/grace rules affect exam tests; do **not** commit licence keys. Official terms and safe inspection procedure are documented in `docs/milestone-3/COCKROACHDB_LICENSING_VERIFICATION.md`; runtime licence status remains unverified.
+- [x] CockroachDB licence setting inspected safely on 2026-11-22: `NOT CONFIGURED` (no Enterprise licence key). See `docs/milestone-3/COCKROACHDB_LICENSING_VERIFICATION.md`.
+- [ ] Resolve CockroachDB licensing/Enterprise Free academic eligibility and verify licence status before M4 performance tests; avoid disclosing keys.
 - [ ] Check licence notices of redistributed dependencies as applicable; `THIRD_PARTY.md` is **not** a complete SBOM or legal certification.
 - [ ] Record and review demonstration **no longer than five minutes**, with synthetic data only; avoid exposed credentials.
 - [ ] Check the actual examination submission portal/instructions for required filenames, formats, deadlines and artifacts.
