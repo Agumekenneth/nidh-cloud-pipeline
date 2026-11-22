@@ -55,7 +55,7 @@ def parse_record(raw: bytes) -> tuple[VaccinationRecord, dict[str, Any]]:
         payload = json.loads(raw)
         if not isinstance(payload, dict):
             raise PermanentProcessingError("message body is not a JSON object")
-        record = VaccinationRecord.model_validate(payload)
+        record = VaccinationRecord.model_validate_json(json.dumps(payload))
     except (UnicodeDecodeError, json.JSONDecodeError, ValidationError, ValueError, TypeError) as exc:
         raise PermanentProcessingError("invalid synthetic vaccination payload") from exc
     return record, payload
