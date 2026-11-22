@@ -24,7 +24,7 @@
 
 ## Before submission — human actions or outstanding verification
 - [x] Student confirmed review of the AI-use declaration, contribution log and project documents in conversation on 2026-11-22; this records the student's confirmation, not an independently signed attestation.
-- [ ] Check CockroachDB licence status privately and whether academic Enterprise Free eligibility/grace rules affect exam tests; do **not** commit licence keys.
+- [ ] Check CockroachDB licence status privately and whether academic Enterprise Free eligibility/grace rules affect exam tests; do **not** commit licence keys. Official terms and safe inspection procedure are documented in `docs/milestone-3/COCKROACHDB_LICENSING_VERIFICATION.md`; runtime licence status remains unverified.
 - [ ] Check licence notices of redistributed dependencies as applicable; `THIRD_PARTY.md` is **not** a complete SBOM or legal certification.
 - [ ] Record and review demonstration **no longer than five minutes**, with synthetic data only; avoid exposed credentials.
 - [ ] Check the actual examination submission portal/instructions for required filenames, formats, deadlines and artifacts.
@@ -47,3 +47,7 @@ git show --no-patch --format=fuller m3-prototype
 git log -1 --oneline origin/milestone-3
 ```
 
+
+## IEEE references and actual exam requirements (2026-11-22 review)
+
+The original DSC3219 examination paper requires IEEE referencing for the Milestone 5 report, IEEE citations for vendor benchmark/documentation numbers used in Milestone 2, and IEEE underlying-source citations rather than citations to AI-generated answers in submissions. Part B M3 explicitly specifies root-level `CONTRIBUTIONS.md` and `THIRD_PARTY.md`; both already exist in the repository. Source: university's DSC3219 Advent 2026 examination, Parts B and C. Do not infer any minimum bibliography length from the paper. The separate CockroachDB licensing note includes authoritative vendor references in IEEE style.
