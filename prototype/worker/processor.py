@@ -55,7 +55,12 @@ def parse_record(raw: bytes) -> tuple[VaccinationRecord, dict[str, Any]]:
         payload = json.loads(raw)
         if not isinstance(payload, dict):
             raise PermanentProcessingError("message body is not a JSON object")
-        record = VaccinationRecord.model_validate_json(json.dumps(payload))
+        # The ingestion API adds a transport timestamp after validating the
+        # client record. Keep it for SQL, but exclude it from the strict
+        # VaccinationRecord schema; do NOT permit other extra client fields.
+        client_fields = dict(payload)
+        client_fields.pop("server_received_at", None)
+        record = VaccinationRecord.model_validate_json(json.dumps(client_fields))
     except (UnicodeDecodeError, json.JSONDecodeError, ValidationError, ValueError, TypeError) as exc:
         raise PermanentProcessingError("invalid synthetic vaccination payload") from exc
     return record, payload
