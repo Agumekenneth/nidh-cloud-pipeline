@@ -34,6 +34,10 @@ METRICS = {"requests": 0, "confirmed_records": 0, "failed_batches": 0}
 
 app = FastAPI(title=APP_NAME, version="0.1.0", docs_url="/docs")
 
+# Separate synthetic sensor API; never publishes to vaccination partitions.
+from sensors.api import router as sensor_router
+app.include_router(sensor_router)
+
 
 class VaccinationRecord(BaseModel):
     # FastAPI deserializes HTTP JSON into Python strings for UUID/datetime.
