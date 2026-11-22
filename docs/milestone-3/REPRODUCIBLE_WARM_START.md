@@ -1,6 +1,6 @@
 # M3 reproducible warm startup (existing local volumes)
 
-**Status:** GitHub script committed; **Mac shell and live checks not yet verified by student**. This is a **non-destructive warm startup** for an already-provisioned synthetic environment, not a fresh clone install, a full orchestration platform, or an M4 fault test.
+**Status:** Student verified Bash syntax and read-only live `status` on 2026-11-22; execution of the default warm-start mode was not newly verified in this session. This is a **non-destructive warm startup** for an already-provisioned synthetic environment, not a fresh clone install, a full orchestration platform, or an M4 fault test.
 
 The repo has three Compose files:
 - `experiments/m2-rabbitmq/compose.yaml`: existing 3-node RabbitMQ cluster, used by M3.
@@ -38,4 +38,4 @@ It uses `docker compose ... start` on previously created Docker containers (neve
 
 ## Completion gate
 
-The student must report the results of `bash -n`, `status`, then the actual warm-start command (if status passes), and inspect any failures before declaring reproducible startup verified. Final M3 requires an accurate README, third-party provenance, AI-use declaration, demonstration and tagged commit.
+On 2026-11-22 the student reported `bash -n prototype/start_m3.sh` completed without errors and `bash prototype/start_m3.sh status` passed: three healthy RabbitMQ nodes, three running CockroachDB nodes, reachable `nidh_m3` schema, 3/3 voting members with leaders for four M3 queues, and responding FastAPI on localhost:8000. The read-only status command changed no processes or containers. A **fresh invocation of the default warm-start command** has not been independently observed in this session and must not be marked verified solely from this status check. Final M3 also requires accurate documentation, student-reviewed AI-use and contribution records, demonstration and tagged commit. Final M3 requires an accurate README, third-party provenance, AI-use declaration, demonstration and tagged commit.
