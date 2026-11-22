@@ -38,6 +38,10 @@ app = FastAPI(title=APP_NAME, version="0.1.0", docs_url="/docs")
 from sensors.api import router as sensor_router
 app.include_router(sensor_router)
 
+# Read-only, role-scoped dashboard and audited aggregate API.
+from read.api import router as read_router
+app.include_router(read_router)
+
 
 class VaccinationRecord(BaseModel):
     # FastAPI deserializes HTTP JSON into Python strings for UUID/datetime.
