@@ -1,7 +1,7 @@
 # CockroachDB v26.2.12 — licensing and exam citation verification
 
 **NIDH DSC3219 Milestone 3 | 2026-11-22**  
-**Status:** Official vendor terms verified; installed cluster licence status **not yet observed**. This is a source-backed technical note, not a legal opinion.
+**Status:** Official vendor terms verified; student confirmed `NOT CONFIGURED` for the current cluster's licence setting on 2026-11-22. This is a source-backed technical note, not a legal opinion.
 
 ## Findings and evidence types
 
@@ -12,7 +12,7 @@
 | Grace period | A multi-node self-hosted cluster without a licence key gets a 7-day grace period after initialization; subsequent throttling limits concurrent open SQL transactions to five [2] | **Documented vendor fact** |
 | Non-commercial academic work | Cockroach Labs recommends obtaining Enterprise Free for academic research [2] | **Documented vendor recommendation**, not proof of eligibility |
 | Free/trial telemetry | Telemetry requirements and expiry rules may affect throttling [2] | **Documented vendor fact** |
-| NIDH licence currently configured and valid | Unknown until the student checks locally (do not reveal raw key) | **Not verified** |
+| NIDH licence currently configured and valid | Student's safe local check returned `NOT CONFIGURED` on 2026-11-22; no Enterprise licence key is configured. Eligibility for Enterprise Free and effective throttling status remain unverified. | **Measured / observed configuration; entitlement not verified** |
 
 ## Private local configuration check — safe output only
 
@@ -56,3 +56,7 @@ According to the original university paper [1], Milestone 3 requires `CONTRIBUTI
 [3] Cockroach Labs, “CockroachDB Software License,” *Cockroach Labs*. [Online]. Available: https://github.com/cockroachdb/cockroach/blob/master/LICENSE. [Accessed: Nov. 22, 2026]. **Note:** The version-specific official Licensing FAQs [2] are controlling for the v26.2.12 licensing classification; repository HEAD licence files can change and should not be treated as proof of the exact image's embedded notices.
 
 For the final report, allocate numerical IEEE references consistently by first citation rather than assuming these local [1]–[3] numbers remain the final report's numbering.
+
+## Student-observed licence inspection outcome (2026-11-22)
+
+The student ran the safe Python wrapper for `SHOW CLUSTER SETTING enterprise.license` against the existing three-node cluster, and shared only `License configuration: NOT CONFIGURED`. **No raw licence secret was displayed or stored.** The cluster was previously observed live and functional, but that does not demonstrate ongoing licence entitlement or exclude post-grace throttling. Before Milestone 4 benchmark runs, review vendor Enterprise Free academic eligibility and obtain/configure an appropriate key if required, using vendor documentation; then privately verify active licence status and expiry. Do not publish keys or screenshots exposing them. The existing `m3-prototype` tag is not modified by this documentation update.
