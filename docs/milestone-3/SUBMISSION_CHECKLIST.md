@@ -3,7 +3,7 @@
 **Course:** DSC3219 — Cloud and Distributed Systems  
 **Project:** National Immunization Data Hub (NIDH)  
 **Prepared:** 2026-11-22  
-**Status:** Submission not yet complete; do not tag as final yet.
+**Status:** Documentation reviewed 2026-11-22; annotated tag `m3-prototype` has been published. Student attestation, demonstration and examination upload remain pending.
 
 ## Verified from student's 2026-11-22 terminal observations
 - [x] Python environment: `python -m pip check` — no broken requirements.
@@ -29,17 +29,21 @@
 - [ ] Record and review demonstration **no longer than five minutes**, with synthetic data only; avoid exposed credentials.
 - [ ] Check the actual examination submission portal/instructions for required filenames, formats, deadlines and artifacts.
 - [ ] Ensure final source and documentary evidence have been committed and synchronized; keep raw logs, secrets and real data out of Git.
-- [ ] Only then create and push the `m3-prototype` tag pointing to the reviewed final commit.
+- [x] Annotated `m3-prototype` tag created and pushed by student on 2026-11-22 (before video recording). Do not move this existing tag. Any post-tag updates on `milestone-3` are not contained in the tag.
 - [ ] Submit the required artifacts and confirm acceptance/upload receipt.
 
 ## Scope boundaries
 Milestone 4 E1–E6 tests, the prescribed 20 acknowledged-hard-kill D1 trials, and full Annex C reconciliation are not satisfied by these M3 checks. Do not describe the unplanned RabbitMQ OOM recovery as a controlled fault trial.
 
-## Final tag — commands to run **after** all gates above pass
+## Existing tag and post-tag updates
+
+The student has already published `m3-prototype` to GitHub. Do not recreate, overwrite, or force-move the published tag. Documentation corrections made after tag creation exist on the `milestone-3` branch only. Before formal examination submission, decide which revision is required by the instructions and clearly identify the tagged prototype and any later documentary addendum.
+
+Read-only inspection commands:
+
 ```bash
-git status --short --branch
-git pull --ff-only origin milestone-3
-git tag -a m3-prototype -m "Milestone 3 finalized and demonstrated"
-git push origin m3-prototype
+git fetch origin milestone-3 --tags
+git show --no-patch --format=fuller m3-prototype
+git log -1 --oneline origin/milestone-3
 ```
-If the tag already exists, inspect it rather than force-changing or recreating it.
+
