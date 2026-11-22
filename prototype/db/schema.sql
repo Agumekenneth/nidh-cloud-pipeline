@@ -64,6 +64,17 @@ CREATE TABLE IF NOT EXISTS nidh_m3.public.record_id_conflicts (
         CHECK (original_payload_sha256 != conflicting_payload_sha256)
 );
 
+-- Durable quarantine for malformed messages (including invalid UUIDs).
+-- Ingestion normally rejects these; the worker must not endlessly requeue
+-- hostile/corrupt messages or acknowledge them before durable persistence.
+CREATE TABLE IF NOT EXISTS nidh_m3.public.rejected_messages (
+    rejection_id UUID PRIMARY KEY,
+    payload_sha256 STRING NOT NULL,
+    raw_message_base64 STRING NOT NULL,
+    reason STRING NOT NULL,
+    rejected_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 -- The following queries verify that schemas exist after applying.
 SHOW TABLES FROM nidh_m3.public;
 
