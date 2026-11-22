@@ -24,7 +24,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 APP_NAME = "NIDH Synthetic Vaccination Ingestion"
-EXCHANGE = "nidh.vaccination.partitions"
+EXCHANGE = "nidh.m3.vaccination.partitions"
 CHILD_RE = re.compile(r"^SYN-\d{10}$")
 FACILITY_RE = re.compile(r"^F\d{4}$")
 DISTRICT_RE = re.compile(r"^D\d{3}$")
