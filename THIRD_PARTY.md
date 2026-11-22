@@ -94,3 +94,19 @@ docker image inspect rabbitmq:4.3.8-management cockroachdb/cockroach:v26.2.12 --
 Optionally verify `docker version` and Docker Desktop's About screen to record installed versions. **Do not share registry credentials, environment variables, database licence strings or private values.** Review the installed package list against the direct requirements and add third-party/transitive licence references or generate a formal SBOM before final submission.
 
 The other M3 submission files still needing student verification include the actual contributions log, AI-use declaration, recorded <=5-minute demonstration, and final `m3-prototype` tag.
+
+## Verified local environment follow-up (student terminal, 2026-11-22)
+
+The student subsequently executed `python -m pip check`, which returned **"No broken requirements found."** This validates installed dependency constraints, but does not independently audit package licences or create a full SBOM.
+
+The student also recorded these read-only Docker results:
+
+| Component | Local observation |
+|---|---|
+| Docker Compose CLI | `v2.31.0-desktop.2` |
+| RabbitMQ image tag | `rabbitmq:4.3.8-management` |
+| RabbitMQ repository digest | `rabbitmq@sha256:d1150154e5bb43773513548d2b1f541bb6d63bb49377baf2e21de303c2c62bb3` |
+| CockroachDB image tag | `cockroachdb/cockroach:v26.2.12` |
+| CockroachDB repository digest | `cockroachdb/cockroach@sha256:4f6ce1f246b7026d0040506ba51250393558c29f7b9812907e3ca811117d2fb2` |
+
+These digests identify the observed image artifacts. They are not evidence that a particular CockroachDB enterprise licence is installed or that redistributable-image component licences have been fully audited. **Pending:** independently check CockroachDB licence status privately before Milestone 4 load tests, plus transitive licence notices where redistribution applies. Do not commit licence keys or secrets.
