@@ -36,14 +36,17 @@ app = FastAPI(title=APP_NAME, version="0.1.0", docs_url="/docs")
 
 
 class VaccinationRecord(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
+    # FastAPI deserializes HTTP JSON into Python strings for UUID/datetime.
+    # Model-wide strict=True rejects those legitimate wire representations.
+    # Keep extra fields forbidden and dose_no as a strict integer instead.
+    model_config = ConfigDict(extra="forbid")
 
     record_id: uuid.UUID
     child_id: str
     facility_id: str
     district_id: str
     vaccine_code: Literal["BCG", "OPV", "PENTA", "PCV", "ROTA", "IPV", "MCV"]
-    dose_no: Annotated[int, Field(ge=1, le=3)]
+    dose_no: Annotated[int, Field(strict=True, ge=1, le=3)]
     batch_no: str = Field(min_length=1, max_length=128)
     device_id: str = Field(min_length=1, max_length=128)
     administered_at: datetime
@@ -94,7 +97,7 @@ class VaccinationRecord(BaseModel):
 
 
 class VaccinationBatch(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
+    model_config = ConfigDict(extra="forbid")
     records: list[VaccinationRecord] = Field(min_length=1, max_length=500)
 
     @model_validator(mode="after")
