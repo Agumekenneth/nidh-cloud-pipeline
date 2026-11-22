@@ -60,6 +60,15 @@ class VaccinationRecord(BaseModel):
     administered_at: datetime
     device_ts: datetime
     synthetic: Literal[True] = True
+    # Annex B synthetic payload sizing. None preserves older client wire format.
+    payload_padding: str | None = Field(default=None, max_length=1024)
+
+    @field_validator("payload_padding")
+    @classmethod
+    def synthetic_padding_only(cls, value: str | None) -> str | None:
+        if value is not None and any(char != "X" for char in value):
+            raise ValueError("payload_padding must contain only synthetic X characters")
+        return value
 
     @field_validator("record_id")
     @classmethod
@@ -146,7 +155,7 @@ def publish_records(batch: VaccinationBatch) -> tuple[int, float]:
         channel.exchange_declare(exchange=EXCHANGE, passive=True)
         channel.confirm_delivery()
         for record in batch.records:
-            data = record.model_dump(mode="json")
+            data = record.model_dump(mode="json", exclude_none=True)
             data["server_received_at"] = datetime.now(timezone.utc).isoformat()
             result = channel.basic_publish(
                 exchange=EXCHANGE,
