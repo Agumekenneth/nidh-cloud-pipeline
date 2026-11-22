@@ -58,3 +58,10 @@ def test_reject_non_synthetic_record():
 def test_reject_invalid_json():
     with pytest.raises(PermanentProcessingError):
         parse_record(b"{not json")
+
+
+def test_reject_unexpected_field_despite_ingestion_metadata():
+    record = sample()
+    record["unexpected_client_field"] = "not permitted"
+    with pytest.raises(PermanentProcessingError):
+        parse_record(json.dumps(record).encode())
