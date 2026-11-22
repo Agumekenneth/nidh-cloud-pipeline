@@ -22,6 +22,7 @@ from typing import Annotated, Literal
 import pika
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from monitoring.stats import RECORDER
 
 APP_NAME = "NIDH Synthetic Vaccination Ingestion"
 EXCHANGE = "nidh.m3.vaccination.partitions"
@@ -192,10 +193,17 @@ def metrics() -> dict[str, int]:
         return dict(METRICS)
 
 
+@app.get("/metrics/detailed")
+def detailed_metrics() -> dict:
+    """In-process counters, 60-second rates and observed producer ACK percentiles."""
+    return RECORDER.snapshot()
+
+
 @app.post("/v1/vaccinations/batch")
 def ingest_vaccinations(batch: VaccinationBatch):
     with LOCK:
         METRICS["requests"] += 1
+    RECORDER.request("vaccination")
     try:
         count, duration_ms = publish_records(batch)
     except Exception as exc:
@@ -203,6 +211,7 @@ def ingest_vaccinations(batch: VaccinationBatch):
         # Deliberately do not echo secrets or full exception text.
         with LOCK:
             METRICS["failed_batches"] += 1
+        RECORDER.failure("vaccination")
         raise HTTPException(
             status_code=503,
             detail={
@@ -214,6 +223,7 @@ def ingest_vaccinations(batch: VaccinationBatch):
 
     with LOCK:
         METRICS["confirmed_records"] += count
+    RECORDER.success("vaccination", count, duration_ms)
     return {
         "status": "acknowledged",
         "ack_stage": "rabbitmq_quorum_publisher_confirm",
