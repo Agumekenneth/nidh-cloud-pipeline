@@ -84,7 +84,7 @@ These are differences between the first and last successfully sampled **shared d
 | RabbitMQ 2 | 39.833 / 232.54 | 44.323 / 257.97 | 195.713 / **20,815.40** |
 | RabbitMQ 3 | 37.195 / 161.44 | 49.217 / 460.80 | 210.444 / **22,926.51** |
 
-**Measurement-quality flag:** The extreme R3 RabbitMQ 2/3 CPU percentages (20,815.40% and 22,926.51%) are suspicious and inflate the reported R3 means. Inspect the corresponding original `docker stats` samples and collection timing before using them for performance claims. They are shown for traceability but **not accepted as credible sustained CPU utilization**. Docker percentages may normally exceed 100% on multicore hosts.
+**Measurement-quality finding (verified locally):** Both extreme R3 RabbitMQ CPU readings occurred in **monitoring sample 121 at 2026-11-23T10:10:10.070128+00:00**: node 2 reported 20,815.40% and node 3 reported 22,926.51%. Their simultaneous appearance in one observation strongly suggests a sampling/measurement anomaly, although the underlying cause has not been established. Preserve these values in the original evidence, exclude only these two observations from any *separately labeled* sensitivity-adjusted CPU summaries, and retain the unadjusted numbers in this table for transparency. In particular, R3 node 2/3 reported CPU means are contaminated by these samples. Docker CPU percentage can normally exceed 100% on multicore hosts, but this does not itself validate these extremes.
 
 ### 5.3 Docker container memory (MiB, mean / observed peak)
 
