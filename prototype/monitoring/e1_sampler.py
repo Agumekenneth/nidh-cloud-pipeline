@@ -1,4 +1,4 @@
-"""Read-only M4 E1 time-series sampler for the local NIDH stack.
+"""Read-only M4 E1/E2 time-series sampler for the local NIDH stack.
 
 Capture once every N seconds for a specified duration. Separate process from
 the workload runner so it also records failed / interrupted experiments.
@@ -105,13 +105,13 @@ def sample_loop(duration: int, interval: int, output: Path) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sample NIDH E1 resources and queue depths")
+    parser = argparse.ArgumentParser(description="Sample NIDH E1/E2 resources and queue depths")
     parser.add_argument("--duration", type=int, default=30)
     parser.add_argument("--interval", type=int, default=5)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
-    if not (5 <= args.duration <= 900):
-        parser.error("--duration must be 5..900 seconds")
+    if not (5 <= args.duration <= 2100):
+        parser.error("--duration must be 5..2100 seconds")
     if not (5 <= args.interval <= 60):
         parser.error("--interval must be 5..60 seconds")
     out = args.out or Path("evidence/raw") / f"m4-monitor-{uuid.uuid4().hex[:12]}.jsonl"
