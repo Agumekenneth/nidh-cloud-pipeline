@@ -13,6 +13,7 @@ import base64
 import json
 import os
 import sys
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,12 +77,26 @@ def db_snapshot() -> dict:
         "mock_sms_alerts": "SELECT count(*) FROM nidh_m3.public.mock_sms_alerts",
         "read_audit": "SELECT count(*) FROM nidh_m3.public.read_audit",
     }
-    with psycopg.connect(os.getenv("NIDH_DB_URL", DB_URL), connect_timeout=8) as connection:
+    # On a busy CockroachDB cluster, grouping seven SELECTs into one implicit
+    # SERIALIZABLE transaction can produce SQLSTATE 40001. Autocommit makes
+    # each read an independent, read-only statement; retry only that statement
+    # if CockroachDB asks for a serialization retry. These seven counters are
+    # NOT an atomic point-in-time database snapshot.
+    out = {}
+    with psycopg.connect(
+        os.getenv("NIDH_DB_URL", DB_URL), connect_timeout=8, autocommit=True
+    ) as connection:
         with connection.cursor() as cursor:
-            out = {}
             for key, query in queries.items():
-                cursor.execute(query)
-                out[key] = int(cursor.fetchone()[0])
+                for attempt in range(4):
+                    try:
+                        cursor.execute(query)
+                        out[key] = int(cursor.fetchone()[0])
+                        break
+                    except psycopg.errors.SerializationFailure:
+                        if attempt == 3:
+                            raise
+                        time.sleep(0.05 * (2 ** attempt))
     return out
 
 
@@ -92,7 +107,7 @@ def collect() -> dict:
         "limitations": (
             "Point-in-time snapshot; API counters are process-local and reset on restart. "
             "ACK p95/p99 from any small sample is not a sustained-load percentile. "
-            "Database totals include prior synthetic runs. "
+            "Database totals include prior synthetic runs and each SQL counter uses an independent read. "
             "RabbitMQ queue depth is not a proof of end-to-end data correctness."
         ),
         "components": {},
