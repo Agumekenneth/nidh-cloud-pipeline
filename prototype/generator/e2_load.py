@@ -2,7 +2,7 @@
 
 Default DRY RUN. No network writes unless --execute. Preserves append-only
 UUID-level sent and publisher-confirm ACK evidence in new run directories.
-Requires monitored M3 RabbitMQ queues to be empty at phase entry.
+Requires empty M3 RabbitMQ queues at campaign entry; stress stages may inherit backlog.
 """
 from __future__ import annotations
 
@@ -107,8 +107,8 @@ async def run(args: argparse.Namespace) -> int:
         return 0
 
     before = await asyncio.to_thread(queue_snapshot)
-    if any(q["total"] != 0 for q in before.values()):
-        raise RuntimeError("All four M3 queues must be empty before E2 phase")
+    if phase == "campaign" and any(q["total"] != 0 for q in before.values()):
+        raise RuntimeError("All four M3 queues must be empty before campaign starts")
     if args.rehearsal and phase != "campaign":
         raise ValueError("Only the campaign supports rehearsals")
     config["started_utc"] = utc_now()
