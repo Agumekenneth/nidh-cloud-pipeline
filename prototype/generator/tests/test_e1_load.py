@@ -1,10 +1,10 @@
 """Offline E1 load-runner checks; no network or Docker required."""
 from __future__ import annotations
 
-import json
 import subprocess
 import sys
 from pathlib import Path
+import os
 
 import pytest
 
@@ -30,9 +30,11 @@ def test_percentiles_and_empty_sample():
 
 
 def runner(*args: str) -> subprocess.CompletedProcess:
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parents[2])
     return subprocess.run(
         [sys.executable, "-m", "generator.e1_load", *args],
-        capture_output=True, text=True, timeout=15,
+        capture_output=True, text=True, timeout=15, env=env,
     )
 
 
