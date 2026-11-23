@@ -74,6 +74,13 @@ class Evidence:
 
 async def run(args: argparse.Namespace) -> int:
     count_v, count_s = planned_counts(args.duration)
+    # Separate synthetic child pools prevent routine cross-run logical-dose collisions.
+    # A repeated scored run requires a fresh --child-offset to avoid reusing IDs.
+    fixed_offsets = {"R1": 100000, "R2": 200000, "R3": 300000}
+    child_offset = (args.child_offset if args.child_offset is not None else
+                    fixed_offsets.get(args.repetition, 500000 + uuid.uuid4().int % 300000))
+    if child_offset < 0 or child_offset + count_v > 1_000_000:
+        raise ValueError("Synthetic child-offset range exceeds the Annex B million-child pool")
     out = args.out or Path("evidence/raw") / f"m4-e1-{args.repetition.lower()}-{uuid.uuid4().hex[:12]}"
     allowed = Path("evidence/raw").resolve()
     if not out.resolve().is_relative_to(allowed):
@@ -89,7 +96,7 @@ async def run(args: argparse.Namespace) -> int:
             "sensor_target_rate": SENSOR_RATE,
             "planned_vaccinations": count_v, "planned_sensors": count_s,
             "vaccination_batch_size": args.batch_size,
-            "max_in_flight": args.concurrency,
+            "max_in_flight": args.concurrency, "child_offset": child_offset,
             "output_if_executed": str(out),
         }, indent=2))
         return 0
@@ -107,6 +114,7 @@ async def run(args: argparse.Namespace) -> int:
         "planned_vaccinations": count_v, "planned_sensors": count_s,
         "target_vaccination_rate": VACCINE_RATE, "target_sensor_rate": SENSOR_RATE,
         "batch_size": args.batch_size, "concurrency": args.concurrency,
+        "child_offset": child_offset,
         "started_utc": started_utc, "git_commit": git_sha(),
         "python": platform.python_version(), "platform": platform.platform(),
         "api": base_url,
@@ -224,7 +232,7 @@ async def run(args: argparse.Namespace) -> int:
             now = time.monotonic()
             if v_index < count_v and next_v <= next_s:
                 n = min(args.batch_size, count_v - v_index)
-                batch = [vaccination(v_index + j, rng_v, source_start, FACILITIES)
+                batch = [vaccination(child_offset + v_index + j, rng_v, source_start, FACILITIES)
                          for j in range(n)]
                 v_index += n
                 deadline = started + v_index / VACCINE_RATE
@@ -281,6 +289,8 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=10)
     parser.add_argument("--concurrency", type=int, default=8)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--child-offset", type=int, default=None,
+                        help="New, unused child-index range for this run; defaults to separated ranges")
     parser.add_argument("--api", default="http://127.0.0.1:8000")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
