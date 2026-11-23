@@ -4,7 +4,7 @@
 **Course:** DSC3219 Cloud and Distributed Systems, Advent 2026  
 **Experiment:** Annex A, E1, 600 seconds × three repetitions, scale divisor `k=20`  
 **Date:** 23 November 2026  
-**Status:** All three workload repetitions completed; all three passed **run-scoped** reconciliation. Resource-profile aggregation remains pending from preserved JSONL monitoring records.
+**Status:** All three workload repetitions completed; all three passed **run-scoped** reconciliation. Monitoring statistics have been aggregated from the preserved local JSONL files; anomalous CPU samples and host-wide measurements still require verification.
 
 ## 1. Design and provenance
 
@@ -51,17 +51,66 @@ The R2 vaccination worker later remained present as a Python process (PID 6190) 
 
 R3 workload finish initially left **6,035 outstanding messages** (vaccination queues P0 1,996; P1 2,033; P2 1,998; sensor queue 8). The backlog subsequently drained to zero; R3 passed the full run-scoped checks. The 600-second ingestion figure must not be presented as proof that the worker persisted all rows within the same 600 seconds.
 
-## 5. Monitoring evidence and pending extraction
+## 5. Measured resource and queue-depth profile
 
-| Run | Monitoring evidence | Samples | Samples with recorded source errors |
-|---|---|---:|---:|
-| R1 | `evidence/raw/m4-monitor-5b78b4887f1f.jsonl` | 127 | 12 (CockroachDB read-only serialization conflicts) |
-| R2 | `evidence/raw/m4-e1-r2-monitor.jsonl` | 127 | 0 |
-| R3 | `evidence/raw/m4-e1-r3-monitor.jsonl` | 127 | 0 |
+The read-only monitoring summarizer `PYTHONPATH=prototype python -m monitoring.summarize_e1` processed 127 time-series records per repetition and reported the measurements below. Each five-second sampled maximum is an **observed sample peak**, not a proven interval-wide maximum.
 
-An additional prematurely interrupted R1 monitor file was retained separately and should **not** replace its 127-sample source. The R1 snapshot transient read errors were addressed before R2 using independent autocommit SELECT calls and serialization retry logic in monitoring; this was a monitoring change, not a demonstrated worker/database throughput optimization.
+| Run | Monitoring evidence | Samples | Samples with source errors | Observed span (s) |
+|---|---|---:|---:|---:|
+| R1 | `evidence/raw/m4-monitor-5b78b4887f1f.jsonl` | 127 | 12 | 628.512 |
+| R2 | `evidence/raw/m4-e1-r2-monitor.jsonl` | 127 | 0 | 629.763 |
+| R3 | `evidence/raw/m4-e1-r3-monitor.jsonl` | 127 | 0 | 629.058 |
 
-**Not yet extracted:** per-container CPU and memory peak and central tendency; sampled queue-depth maximum and backlog evolution; database counter deltas; total host RAM and background resource contention. These values must be calculated from the local saved JSONL before the E1 results are considered resource-profile complete. Do not fill this gap with assumed percentages.
+R1's 12 errors were CockroachDB monitoring read serialization conflicts, leaving 115 samples with database counters. Docker and RabbitMQ queue stats still had 127 samples in R1. Independent read-only database queries and retries eliminated these sampler errors for R2 and R3; this does not demonstrate a change in worker throughput.
+
+### 5.1 Database progress within sampled monitoring intervals
+
+| Global DB counter increase | R1 | R2 | R3 |
+|---|---:|---:|---:|
+| Vaccinations | 12,181 | 3,855 | 10,763 |
+| Submission receipts | 12,181 | 3,857 | 10,766 |
+| Sensor readings | 1,585 | 1,590 | 1,590 |
+
+These are differences between the first and last successfully sampled **shared database totals** during roughly 629-second observation windows. They are **not** run-specific committed counts and are not directly comparable to post-drain run reconciliation counts. They show markedly lower vaccination database progress in R2 while the ingestion client acknowledged the prescribed 18,330 records; this is consistent with observed broker backlog. No acknowledged records were missing when R2 reconciliation was performed after drain and worker recovery.
+
+### 5.2 CPU observations (% of one core, Docker reported)
+
+| Container | R1 mean / peak | R2 mean / peak | R3 mean / peak |
+|---|---:|---:|---:|
+| CockroachDB 1 | 68.446 / 131.85 | 69.674 / 208.66 | 194.290 / 342.19 |
+| CockroachDB 2 | 49.992 / 103.87 | 153.449 / 541.86 | 29.741 / 87.62 |
+| CockroachDB 3 | 34.179 / 106.56 | 42.221 / 193.87 | 39.690 / 144.33 |
+| RabbitMQ 1 | 49.655 / 195.18 | 71.955 / 373.69 | 45.783 / 142.96 |
+| RabbitMQ 2 | 39.833 / 232.54 | 44.323 / 257.97 | 195.713 / **20,815.40** |
+| RabbitMQ 3 | 37.195 / 161.44 | 49.217 / 460.80 | 210.444 / **22,926.51** |
+
+**Measurement-quality flag:** The extreme R3 RabbitMQ 2/3 CPU percentages (20,815.40% and 22,926.51%) are suspicious and inflate the reported R3 means. Inspect the corresponding original `docker stats` samples and collection timing before using them for performance claims. They are shown for traceability but **not accepted as credible sustained CPU utilization**. Docker percentages may normally exceed 100% on multicore hosts.
+
+### 5.3 Docker container memory (MiB, mean / observed peak)
+
+| Container | R1 | R2 | R3 |
+|---|---:|---:|---:|
+| CockroachDB 1 | 453.585 / 462.7 | 452.735 / 464.6 | 494.629 / 523.3 |
+| CockroachDB 2 | 445.798 / 458.1 | 444.001 / 458.3 | 360.987 / 366.7 |
+| CockroachDB 3 | 556.950 / 564.0 | 561.126 / 575.2 | 570.454 / 580.8 |
+| RabbitMQ 1 | 208.009 / 302.0 | 256.354 / 365.3 | 258.736 / 333.2 |
+| RabbitMQ 2 | 168.377 / 261.0 | 210.875 / 291.7 | 208.338 / 288.4 |
+| RabbitMQ 3 | 177.972 / 279.7 | 227.711 / 317.5 | 230.837 / 308.7 |
+
+These are container-level measurements; the **host's total memory usage, swap, CPU contention from other processes, and per-host power are unmeasured**. Summing peaks from different timestamps does not establish a simultaneous memory maximum.
+
+### 5.4 Per-queue sampled depth (messages, mean / observed peak)
+
+| M3 queue | R1 | R2 | R3 |
+|---|---:|---:|---:|
+| Vaccination P0 | 1,182.386 / 2,073 | 2,358.244 / 4,764 | 1,211.937 / 2,512 |
+| Vaccination P1 | 1,115.449 / 1,949 | 2,419.244 / 4,821 | 1,189.449 / 2,565 |
+| Vaccination P2 | 1,218.913 / 2,085 | 2,515.945 / 5,030 | 1,210.992 / 2,547 |
+| Sensor | 0.268 / 4 | 7.984 / 103 | 0.417 / 8 |
+
+The queue figures count ready plus unacknowledged messages and are sampled approximately every five seconds. **Do not add individual queue peaks and label the sum a measured total peak**, because the peaks may occur at different timestamps. In R2 the sampled vaccination depths were substantially greater than in R1 and R3, supporting the observed delayed persistence and recovery narrative.
+
+A separate prematurely interrupted R1 monitoring file was retained but is not substituted for the complete R1 127-sample evidence.
 
 ## 6. Interpretation and next experiments
 
@@ -69,7 +118,7 @@ An additional prematurely interrupted R1 monitor file was retained separately an
 2. **Database-side lag observed:** messages were still queued after the load duration in at least R2 and R3, indicating a throughput limitation in downstream processing relative to ingress; the measured 11.27/s net-drain observation reinforces but does not fully characterize this limitation.
 3. **Reliability limitation exposed:** the vaccination process can remain alive while RabbitMQ sees zero consumers; a restart restored consumption. Investigate connection/consumer recovery independently from throughput optimization.
 4. **Run-scoped persistence verified:** all three runs passed scoped reconciliation after drain, despite the R2 worker interruption.
-5. **Next work:** aggregate local monitoring JSONL, complete E1 charts/resource statistics, then execute E2–E6 and Annex C D1 as distinct experiments. Preserve `m3-prototype`, raw run evidence, and a stable baseline implementation for optimization comparisons.
+5. **Next work:** inspect the R3 Docker CPU outliers, retain E1 resource figures as the baseline, and execute E2–E6 and Annex C D1 as distinct experiments. Preserve `m3-prototype`, raw run evidence, and a stable baseline implementation for optimization comparisons.
 
 ## 7. Raw evidence index
 
