@@ -2,7 +2,7 @@
 
 **Date:** 23 November 2026  
 **Environment:** local CockroachDB v26.2.12, `nidh_m3`, container `nidh-m2-cockroachdb-roach1-1`  
-**Status:** live index existence and representative query-plan selection **verified**; full before/after latency benchmark **not independently reproduced from raw logs**.
+**Status:** live index and query-plan selection confirmed; a **new 12+12-repetition read-only SQL access-path benchmark was executed locally on 23 Nov 2026** and its summary supplied by the student. The raw JSON remains local, not independently reviewed through GitHub.
 
 ## Index and implementation
 
@@ -35,9 +35,19 @@ distribution: full
 
 ## Performance figures and evidence boundary
 
-The Milestone 4 results report records earlier *locally reported* direct SQL median timings **432.576 ms before / 7.270 ms after**, giving a **calculated** approximately **59.5×** improvement for that particular SQL comparison. The original raw benchmark file was not found in the evidence-path name search, so this report **does not independently corroborate the latency figures** or the exact sampling protocol. It also does not prove a 59.5× improvement for 200-user E3 traffic: the measured E3 success rate remained 13.602% in the prior unoptimised/mixed environment, and there is no verified E3 post-index rerun.
+**New student-executed benchmark (23 November 2026):** a read-only Python/psycopg script issued identical count queries with `(facility_id, district_id) = ('F0001', 'D001')`, alternating query order, with **12 repetitions for each access path**. Both paths were warmed with an initial successful query before timing. The `indexed` path forced `vaccinations_facility_district_idx`; the comparison path forced the `vaccinations_pkey` primary index. Python `time.perf_counter()` measured elapsed client request time including network/driver overhead. The script's reported p95 used the element at `min(n-1, int(0.95*n))` in the sorted sample values, i.e. the maximum of 12 observations; this is **not a robust estimate of the population p95**.
 
-**Verification completed:** index present, indexed query plan selected, migration recorded for reproducibility. **Remaining:** preserve the actual benchmark samples or reproduce a comparable before/after SQL benchmark using repeatable query parameters, sample counts and warmup policy; separately benchmark the dashboard under concurrent load if claiming end-to-end improvement. Avoid destructive changes or re-running all E1–E6 merely to document the index.
+| Reported measurement | Secondary index | Forced primary-index scan |
+|---|---:|---:|
+| Samples | 12 | 12 |
+| Median client-observed latency | **44.255 ms** | **3,037.934 ms** |
+| Script-reported p95 (12-sample max) | **455.762 ms** | **4,673.715 ms** |
+
+**Calculated:** `3037.934 / 44.255 ≈ 68.65×` median latency ratio and `100 × (1 − 44.255 / 3037.934) ≈ 98.54%` lower median. These measurements compare two access paths **on the same currently indexed database**; they are **not** evidence that the unindexed historical database achieved the primary-scan timing, and do **not** measure full dashboard response times. The original earlier **432.576 ms vs 7.270 ms** figures were not found in the log-name/text search and remain **unverified**; do not substitute them for this new experiment.
+
+**Raw evidence location on the student's Mac:** `evidence/raw/m4-optimisation-verification/benchmark.json`, containing the experiment timestamp, query parameters, summaries and **24 raw sample entries**. This file was confirmed by the student's terminal output, but was **not accessed or uploaded via the GitHub connection**. Keep it with the assessment evidence; confirm it matches this summary before submission. The E3 200-user read outcome is still **13.602% successful** in the original concurrent workload; no post-index E3 retest was performed.
+
+**Verification completed:** index present, representative indexed query plan selected, idempotent migration committed, and 12+12 repeated SQL access-path observations reported with a local raw JSON artifact. **Remaining for documentation:** student review/archive the original JSON and ensure the AI-use declaration is included. Do not claim an historical before-index or full-dashboard speedup; further experiments are optional unless specifically required by the examiner.
 
 ## AI-use and provenance
 
