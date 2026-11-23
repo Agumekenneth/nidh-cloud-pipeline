@@ -21,7 +21,7 @@ Annex A does **not** prescribe a concurrent sensor rate specifically for E2. Kee
 
 ## 2. Safety gates and execution policy
 
-1. Ensure **all four M3 queues are empty** before each phase or run; record a queue snapshot with timestamps. Student's last pre-flight showed zeros for all four queues.
+1. Ensure **all four M3 queues are empty before the campaign begins** and record a timestamped queue snapshot. The subsequent 2× and 3× step-stress stages are intended to follow the campaign **without requiring intermediate queue drainage**; preserve inherited backlog and record it at each phase transition. If a safety guard stops the campaign or a stress phase, do not automatically proceed to the next phase. Student's last pre-flight showed zeros for all four queues.
 2. Verify all three RabbitMQ voters for M3 quorum queues and all three CockroachDB nodes; ensure vaccination consumers are attached. A live Python PID is insufficient evidence of consumer attachment because E1-R2 lost its consumers.
 3. Do not restart Docker, purge queues, delete Docker volumes, or alter the fixed `m3-prototype` tag.
 4. Implement a dedicated `E2` generator with **default dry-run**, explicit `--execute`, monotonically scheduled stage deadlines, bounded concurrency, append-only sent/ack logs, unique synthetic child ranges, and a separate evidence directory per phase.
@@ -29,7 +29,7 @@ Annex A does **not** prescribe a concurrent sensor rate specifically for E2. Kee
 6. Use existing monitoring JSONL with a longer controlled duration for campaign and step-stress; the existing sampler allows only 900 seconds per call, so extend/segment it before the 1,800-second campaign. Monitoring must cover the full workload, not just its first 15 minutes.
 7. Use separate child index ranges and unique vaccination UUIDs (e.g. campaign 400000–454999, 2× 500000–524449, 3× 600000–636674); note that the existing historical synthetic pool is limited to one million child indices. Reruns must use unused ranges.
 8. Keep submission and broker ACK separate from SQL persistence. Record phase start/end, rate target, observed achieved count/s, ACK latency p50/p95/p99, HTTP errors, transport errors, sampled queue depth, worker/consumer health, Docker CPU/memory, and end-of-run backlog.
-9. Drain all four M3 queues **before run-scoped reconciliation**; recovery is an outcome, not a reason to discard or purge messages. If a phase stops for safety, preserve partial sent/ACK evidence and reconcile its actual acknowledged UUIDs when safe.
+9. After the campaign-plus-stress sequence (or a safety-triggered stop), drain all four M3 queues **before run-scoped reconciliation**; recovery is an outcome, not a reason to discard or purge messages. If a phase stops for safety, preserve partial sent/ACK evidence and reconcile its actual acknowledged UUIDs when safe. Note that the present E1 reconciler expects an E1-style manifest and should **not** be assumed compatible with the E2 evidence format; create and validate an E2-specific run-scoped reconciler before scored execution.
 10. Do not claim global Annex C Lost/Phantom=0 or the 20-run hard-kill D1 requirement based on E2.
 
 ## 3. Saturation criteria and interpretation
